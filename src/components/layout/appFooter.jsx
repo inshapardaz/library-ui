@@ -4,6 +4,7 @@ import { Anchor, Container, Group } from '@mantine/core';
 
 // Local Imports
 import Logo from '../logo';
+import AppearanceMenu from './appearanceMenu';
 
 import classes from './appFooter.module.css';
 //----------------------------------------------
@@ -19,6 +20,7 @@ const AppFooter = () => {
           <Anchor size="sm" href="https://fonts.nawishta.co.uk">{t('header.fonts')}</Anchor>
           <Anchor size="sm" href="https://tools.nawishta.co.uk">{t('header.tools')}</Anchor>
         </Group>
+        <div className={classes.appearance}><AppearanceMenu /></div>
       </Container>
     </div>
   );

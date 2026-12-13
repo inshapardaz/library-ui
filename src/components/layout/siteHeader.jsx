@@ -16,8 +16,6 @@ import LibrarySwitcher from './librarySwitcher';
 import Profile from './profile';
 import MoreContent from './moreContent';
 import BooksMenu from './booksMenu';
-import ColorModeMenu from './colorModeMenu';
-import AppearanceMenu from './appearanceMenu';
 import AppSwitcher from './appSwitcher';
 import LanguageToggle from './languageToggle';
 
@@ -35,8 +33,9 @@ const NAV_ITEMS = [
 ];
 
 // The one header used on every page, inside or outside a library. Inside a library it carries
-// the content navigation (wide screens), the appearance controls, language, search and profile.
-// On narrower screens the destinations move to the bottom tab bar (see BottomTabBar).
+// the content navigation (wide screens), language, search and profile. Theme/font controls live
+// in the footer instead. On narrower screens the destinations move to the bottom tab bar (see
+// BottomTabBar).
 const SiteHeader = () => {
     const { t } = useTranslation();
     const { libraryId, library } = useContext(LibraryContext) ?? {};
@@ -74,10 +73,6 @@ const SiteHeader = () => {
                     </Group>
 
                     <Group gap="xs" wrap="nowrap">
-                        <Group gap="xs" wrap="nowrap" visibleFrom="md">
-                            <ColorModeMenu />
-                            <AppearanceMenu />
-                        </Group>
                         <AppSwitcher />
                         <LanguageToggle />
                         {inLibrary && <SearchBox />}

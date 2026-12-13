@@ -6,7 +6,7 @@ import '@testing-library/jest-dom/vitest';
 
 if (typeof globalThis.window === 'undefined') {
     globalThis.window = {
-        location: { host: 'localhost:4400', href: '' },
+        location: { host: 'localhost:4200', href: '' },
         localStorage: {},
     };
 } else if (typeof globalThis.window.matchMedia !== 'function') {

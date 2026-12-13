@@ -8,18 +8,20 @@ import { THEMES, DEFAULT_THEME } from '@/theme'
 
 //----------------------------------------
 
-// Appearance choices live in local storage. It can throw (private mode, blocked site data), so
-// every access is guarded and the defaults apply.
+// Appearance choices live in a cookie rather than local storage, so they're shared between every
+// Nawishta app running on the same host (e.g. the different localhost ports in dev, or the
+// *.nawishta.co.uk subdomains in production) instead of being siloed per-origin. It can still
+// throw (private mode, blocked site data), so every access is guarded and the defaults apply.
 const readSetting = (key) => {
     try {
-        return window.localStorage.getItem(key);
+        return Cookies.get(key) ?? null;
     } catch {
         return null;
     }
 };
 const writeSetting = (key, value) => {
     try {
-        window.localStorage.setItem(key, value);
+        Cookies.set(key, value, { expires: 365 });
     } catch {
         // ignore: remembering the choice is a convenience only
     }
@@ -32,7 +34,7 @@ const initialTheme = THEMES.includes(storedTheme) ? storedTheme : DEFAULT_THEME;
 // Set before first render so the page never flashes the wrong palette.
 document.documentElement.setAttribute('data-nw-theme', initialTheme);
 
-const detectedLanguage = window.localStorage.i18nextLng ?? "ur";
+const detectedLanguage = readSetting('i18nextLng') ?? "ur";
 
 export const languages = {
     en: {
@@ -61,7 +63,6 @@ if (lang) {
 export const uiSlice = createSlice({
     name: "ui",
     initialState: {
-        mode: window.localStorage.uiMode ?? "light",
         theme: initialTheme,
         urduFont: URDU_FONTS.includes(storedUrduFont) ? storedUrduFont : 'nastaleeq',
         locale: detectedLanguage,
@@ -72,16 +73,9 @@ export const uiSlice = createSlice({
         readerLineHeight: Cookies.get('reader-line-height') ?? '1.5',
     },
     reducers: {
-        toggleUiMode: (state) => {
-            state.mode = state.mode === "light" ? "dark" : "light";
-            window.localStorage.setItem("uiMode", state.mode);
-        },
-        setUiMode: (state, action) => {
-            window.localStorage.setItem("uiMode", action.payload);
-        },
         setLocale: (state, action) => {
             state.locale = action.payload;
-            window.localStorage.i18nextLng = action.payload;
+            writeSetting('i18nextLng', action.payload);
             const lang = languages[action.payload];
             if (lang) {
                 document.querySelector("html").setAttribute("dir", lang.dir);
@@ -125,9 +119,7 @@ export const uiSlice = createSlice({
 });
 
 export const {
-    toggleUiMode,
     setLocale,
-    setUiMode,
     setUrduFont,
     setTheme,
     setReaderFont,

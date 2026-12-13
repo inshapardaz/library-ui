@@ -1,7 +1,7 @@
 import { devices } from '@playwright/test';
 
 // Matches the vite dev server port in vite.config.js
-const PORT = process.env.PORT ?? 4400;
+const PORT = process.env.PORT ?? 4200;
 const BASE_URL = `http://localhost:${PORT}`;
 
 const config = {
