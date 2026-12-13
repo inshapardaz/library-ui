@@ -14,10 +14,10 @@ describe('config app links', () => {
 
     it('defaults to the local dev servers', async () => {
         const config = await load({});
-        expect(config.MAIN_SITE).toBe('http://localhost:4200');
-        expect(config.LIBRARIES_URL).toBe('http://localhost:4400');
+        expect(config.MAIN_SITE).toBe('http://localhost:4100');
+        expect(config.LIBRARIES_URL).toBe('http://localhost:4200');
         expect(config.LIBRARY_EDITOR_URL).toBe('http://localhost:4300');
-        expect(config.DICTIONARY_URL).toBe('http://localhost:4500');
+        expect(config.DICTIONARY_URL).toBe('http://localhost:4400');
     });
 
     it('takes the runtime values written by the container', async () => {

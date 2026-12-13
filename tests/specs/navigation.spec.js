@@ -37,14 +37,14 @@ test.describe('Login required to read', () => {
         await mockApi(page);
         await page.goto('/libraries/1/books/5/read');
 
-        await expect(page).toHaveURL(/localhost:4200\/account\/login\?returnUrl=/);
+        await expect(page).toHaveURL(/localhost:4100\/account\/login\?returnUrl=/);
     });
 
     test('My Library needs a login', async ({ page }) => {
         await mockApi(page);
         await page.goto('/libraries/1/my/favorites');
 
-        await expect(page).toHaveURL(/localhost:4200\/account\/login/);
+        await expect(page).toHaveURL(/localhost:4100\/account\/login/);
     });
 
     test('My Library opens for a signed-in reader', async ({ page }) => {
@@ -64,7 +64,7 @@ test.describe('Login required to read', () => {
     test('poetry needs login when the flag is off', async ({ page }) => {
         await mockApi(page, { library: { allowPublicAccessToWritings: false } });
         await page.goto('/libraries/1/poetry/5');
-        await expect(page).toHaveURL(/localhost:4200\/account\/login/);
+        await expect(page).toHaveURL(/localhost:4100\/account\/login/);
     });
 });
 
@@ -200,7 +200,7 @@ test.describe('Signed-out actions', () => {
         await mockApi(page);
         await page.goto('/libraries/1/books/5');
         await page.getByRole('button', { name: 'Sign in to use this feature' }).first().click();
-        await expect(page).toHaveURL(/localhost:4200\/account\/login\?returnUrl=/);
+        await expect(page).toHaveURL(/localhost:4100\/account\/login\?returnUrl=/);
     });
 });
 
@@ -220,7 +220,7 @@ test.describe('App links', () => {
     test('the logo goes to the main site home page', async ({ page }) => {
         await mockApi(page);
         await page.goto('/libraries/1');
-        await expect(page.getByRole('link', { name: 'Nawishta home' })).toHaveAttribute('href', 'http://localhost:4200');
+        await expect(page.getByRole('link', { name: 'Nawishta home' })).toHaveAttribute('href', 'http://localhost:4100');
     });
 
     test('the app switcher lists the other apps', async ({ page }) => {
@@ -228,7 +228,7 @@ test.describe('App links', () => {
         await page.goto('/libraries/1');
         await page.getByRole('button', { name: 'Nawishta apps' }).click();
         await expect(page.getByRole('menuitem', { name: 'Library editor' })).toHaveAttribute('href', 'http://localhost:4300');
-        await expect(page.getByRole('menuitem', { name: 'Dictionary and tools' })).toHaveAttribute('href', 'http://localhost:4500');
+        await expect(page.getByRole('menuitem', { name: 'Dictionary and tools' })).toHaveAttribute('href', 'http://localhost:4400');
         await expect(page.getByRole('menuitem', { name: 'Libraries' })).toHaveAttribute('aria-current', 'true');
     });
 });
