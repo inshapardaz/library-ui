@@ -51,6 +51,30 @@
   }
 }
 
+/* Category dropdown items (CategoriesMenu): a bordered rounded card with the name on one side and a
+   count badge on the other, arranged in a grid. */
+.categoryItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  border: rem(1px) solid var(--nw-line);
+  border-radius: var(--mantine-radius-md);
+  background-color: var(--paper-card);
+  color: var(--ink);
+  transition: border-color 120ms ease, background-color 120ms ease;
+
+  @mixin hover {
+    border-color: var(--nw-chrome-highlight);
+    background-color: var(--paper-deep);
+  }
+}
+
+.categoryItemIcon {
+  flex-shrink: 0;
+}
+
 /* Icon buttons (search, profile, language, dark-mode, appearance) sit directly on the spine-green
    bar, so they need light text/icon colour regardless of each component's own default. */
 .header :global(.mantine-ActionIcon-root),

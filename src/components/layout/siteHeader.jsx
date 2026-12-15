@@ -15,21 +15,17 @@ import SearchBox from '@/components/search/searchBox';
 import LibrarySwitcher from './librarySwitcher';
 import Profile from './profile';
 import MoreContent from './moreContent';
-import BooksMenu from './booksMenu';
+import CategoriesMenu from './categoriesMenu';
 import AppSwitcher from './appSwitcher';
-import LanguageToggle from './languageToggle';
 
 //----------------------------------------------
 
-// Content types in the header, in the design's order. Shelves are personal, so they live under
-// My Library; everything else is an Explore tab.
+// Plain-link nav items, in the design's order (interleaved with the category menus below).
+// Shelves are personal, so they're labelled as My Library; everything else is an Explore tab.
 const NAV_ITEMS = [
-    { key: 'writings', label: 'header.writings', path: 'explore/writings' },
-    { key: 'poetry', label: 'header.poetry', path: 'explore/poetry' },
     { key: 'authors', label: 'header.authors', path: 'explore/authors' },
     { key: 'series', label: 'header.series', path: 'explore/series' },
-    { key: 'shelves', label: 'header.bookShelves', path: 'my/shelves' },
-    { key: 'periodicals', label: 'header.periodicals', path: 'explore/periodicals' },
+    { key: 'shelves', label: 'nav.myLibrary', path: 'my/shelves' },
 ];
 
 // The one header used on every page, inside or outside a library. Inside a library it carries
@@ -62,19 +58,29 @@ const SiteHeader = () => {
                         {inLibrary && (
                             <Group h="100%" gap={0} visibleFrom="md" wrap="nowrap" component="nav"
                                 aria-label={t('nav.main')} className={classes.nav}>
-                                <BooksMenu libraryId={libraryId} />
+                                <CategoriesMenu libraryId={libraryId} target="explore/books"
+                                    title={t('header.books')} allLabel={t('books.allBooks')}
+                                    countFunc={(i) => i.bookCount} />
+                                <CategoriesMenu libraryId={libraryId} target="explore/writings"
+                                    title={t('header.writings')} allLabel={t('writings.all')}
+                                    countFunc={(i) => i.articleCount} />
+                                <CategoriesMenu libraryId={libraryId} target="explore/poetry"
+                                    title={t('header.poetry')} allLabel={t('poetries.all')}
+                                    countFunc={(i) => i.poetryCount} />
                                 {NAV_ITEMS.map((item) => (
                                     <NavLink key={item.key} to={`${base}/${item.path}`} className={classes.link}>
                                         {t(item.label)}
                                     </NavLink>
                                 ))}
+                                <CategoriesMenu libraryId={libraryId} target="explore/periodicals"
+                                    title={t('header.periodicals')} allLabel={t('periodicals.all')}
+                                    countFunc={(i) => i.periodicalCount} />
                             </Group>
                         )}
                     </Group>
 
                     <Group gap="xs" wrap="nowrap">
                         <AppSwitcher />
-                        <LanguageToggle />
                         {inLibrary && <SearchBox />}
                         <Box visibleFrom="md"><Profile /></Box>
                     </Group>
