@@ -9,7 +9,6 @@ import {
     Button,
     UnstyledButton,
     Group,
-    rem,
     Collapse,
     Center,
     Card,
@@ -51,10 +50,8 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
     const links = libraries ? libraries.data.map((item) => (
         <UnstyledButton key={item.id} className={classes.item} onClick={onClick}
             component={Link} to={`/libraries/${item.id}`}>
-            <IconLibrary style={{
-                width: rem(22), height: rem(22)
-            }} />
-            <Text size="xs" mt={7} className={classes.title}>
+            <IconLibrary height={16} />
+            <Text size="sm" fw={500} truncate>
                 {item.name}
             </Text>
         </UnstyledButton>
@@ -76,8 +73,9 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
                 <Popover.Target>
                     <Center className={className}>
                         {children}
-                        <Space w="lg" />
+                        <Space w="xs" />
                         <IconChevronDown
+                            size={14}
                             style={{
                                 transform: opened ? "rotate(180deg)" : "rotate(0)",
                                 transitionDuration: "250ms"
@@ -95,7 +93,7 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
                             </Anchor>
                         </Group>
                         <Divider my="sm" />
-                        <SimpleGrid cols={3} mt="md">
+                        <SimpleGrid cols={2} mt="md">
                             {links}
                         </SimpleGrid>
                     </Card>
