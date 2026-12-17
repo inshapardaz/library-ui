@@ -4,7 +4,6 @@ import PropTypes from 'prop-types';
 import { useLocalStorage } from '@mantine/hooks';
 import {
     Center,
-    Divider,
     Grid,
     Group,
     Pagination,
@@ -20,6 +19,7 @@ import LayoutToggle from '@/components/layoutToggle';
 import Error from './error';
 import If from '@/components/if';
 import SearchInput from '@/components/searchInput';
+import classes from './dataView.module.css';
 
 //------------------------------
 
@@ -46,7 +46,11 @@ const DataView = ({
     onPageChanged = () => { },
     cols = { base: 1, sm: 2, md: 3, lg: 4 },
     spacing = { base: 10, sm: 'xl' },
-    verticalSpacing = { base: 'md', sm: 'xl' }
+    verticalSpacing = { base: 'md', sm: 'xl' },
+    // Pages without a sidebar (e.g. series) have nothing to balance the search/view-toggle group
+    // against, so "space-between" just pushes the view toggle to the far end of a mostly empty
+    // row - "flex-start" keeps them together, next to the search box, instead.
+    controlsAlign = 'space-between',
 }) => {
     const [viewType, setViewType] = useLocalStorage({
         key: viewToggleKey,
@@ -59,6 +63,7 @@ const DataView = ({
         );
 
     let content = null;
+    const hasMultiplePages = (dataSource?.pageCount ?? 0) > 1;
     const pageination = (<Pagination siblings={2}
         total={dataSource?.pageCount}
         defaultValue={dataSource?.currentPageIndex}
@@ -93,7 +98,7 @@ const DataView = ({
                 onRetry={onReload} />)
     } else if (dataSource && dataSource.data.length > 0) {
         if (viewType == 'card') {
-            content = (<Stack>
+            content = (<Stack gap="sm">
                 <SimpleGrid
                     cols={cols}
                     spacing={spacing}
@@ -101,22 +106,22 @@ const DataView = ({
                 >
                     {dataSource.data.map(item => cardRender(item))}
                 </SimpleGrid>
-                <If condition={showPagination}>
-                    <Center>
+                <If condition={showPagination && hasMultiplePages}>
+                    <Center className={classes.controlsRow}>
                         {pageination}
                     </Center>
                 </If>
             </Stack>);
         } else {
             content = (
-                <Stack>
+                <Stack gap="sm">
                     <Stack align="stretch"
                         justify="center"
                         gap="md">
                         {dataSource.data.map(item => listItemRender(item))}
                     </Stack>
-                    <If condition={showPagination}>
-                        <Center>
+                    <If condition={showPagination && hasMultiplePages}>
+                        <Center className={classes.controlsRow}>
                             {pageination}
                         </Center>
                     </If>
@@ -125,8 +130,8 @@ const DataView = ({
     } else {
         content = (<Center h={100}><Text>{emptyText}</Text></Center>)
     }
-    return (<>
-        <Grid>
+    const controls = (
+        <Grid gutter="xs" align="center" className={classes.controlsRow}>
             <Grid.Col span="auto">
                 <Title order={3}>{title}</Title>
                 <If condition={actions}>
@@ -135,7 +140,7 @@ const DataView = ({
             </Grid.Col>
             <Grid.Col span="auto"></Grid.Col>
             <Grid.Col span="contents" visibleFrom="sm">
-                <Group justify="space-between">
+                <Group justify={controlsAlign}>
                     <If condition={showSearch}>
                         <SearchInput query={searchValue} onQueryChanged={onSearchChanged} />
                     </If>
@@ -148,7 +153,7 @@ const DataView = ({
                 </Group>
             </Grid.Col>
             <Grid.Col hiddenFrom="sm">
-                <Group justify="space-between">
+                <Group justify={controlsAlign}>
                     <If condition={showSearch}>
                         <SearchInput query={searchValue} onQueryChanged={onSearchChanged} />
                     </If>
@@ -161,9 +166,14 @@ const DataView = ({
                 </Group>
             </Grid.Col>
         </Grid>
-        <Divider my="sm" />
-        {content}
-    </>)
+    );
+
+    return (
+        <Stack gap="sm">
+            {controls}
+            {content}
+        </Stack>
+    )
 }
 
 DataView.propTypes = {
@@ -195,7 +205,8 @@ DataView.propTypes = {
     onPageChanged: PropTypes.func,
     cols: PropTypes.any,
     spacing: PropTypes.any,
-    verticalSpacing: PropTypes.any
+    verticalSpacing: PropTypes.any,
+    controlsAlign: PropTypes.string
 }
 
 export default DataView;

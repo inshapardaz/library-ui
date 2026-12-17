@@ -4,58 +4,64 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { Divider, Group, Image, Stack, Text, Tooltip, useMantineTheme } from '@mantine/core';
+import { Box, Button, Divider, Group, Paper, Stack, Text, Tooltip } from '@mantine/core';
 
 // Local Imports
-import { IconPages } from '@/components/icon';
+import { IconPeriodical, IconReaderText, IconPages } from '@/components/icon';
 import IconText from '@/components/iconText';
 import FrequencyIcon from './frequencyIcon';
-import { IconPeriodical } from '@/components/icon';
 import If from '@/components/if';
+import shared from '@/components/literatureListItem.module.css';
 //-------------------------------------
-const IMAGE_WIDTH = 150;
 
 const PeriodicalListItem = ({ libraryId, periodical }) => {
     const { t } = useTranslation();
-    const theme = useMantineTheme();
     const [imgError, setImgError] = useState(false);
+    const icon = <IconPeriodical width={40} />;
+    const link = `/libraries/${libraryId}/periodicals/${periodical.id}`;
+    const iconStyle = { color: 'var(--mantine-color-dark-2)' };
 
-
-    const icon = <IconPeriodical width={IMAGE_WIDTH} style={{ color: theme.colors.dark[1] }} />;
-
-    return (<>
-        <Group gap="sm" wrap="nowrap">
-            <If condition={periodical.links?.image && !imgError} elseChildren={icon}>
-                <Image w={IMAGE_WIDTH} radius="sm" src={periodical?.links?.image} onError={() => setImgError(true)} />
-            </If>
-            <Stack>
-                <Group justify="space-between">
-                    <Text component={Link} to={`/libraries/${libraryId}/periodicals/${periodical.id}`} truncate="end" fw={500}>{periodical.title}</Text>
-                </Group>
-                <If condition={periodical?.description}
-                    elseChildren={<Text size="sm" fs="italic" c="dimmed" lineClamp={1}>
-                        {t('periodical.noDescription')}
-                    </Text>}>
-                    <Tooltip label={periodical.description} withArrow>
-                        <Text size="sm" c="dimmed" lineClamp={1}>
-                            {periodical.language}
-                        </Text>
-                    </Tooltip>
-                </If>
-                <Group mt="md">
-                    <FrequencyIcon frequency={periodical.frequency} showLabel c="dimmed" size="sm" height={16} style={{ color: theme.colors.gray[6] }} />
-                    <If condition={periodical.issueCount != null} >
-                        <>
-                            <Divider orientation="vertical" />
-                            <IconText icon={<IconPages height={16} style={{ color: theme.colors.dark[2] }} />} text={t('periodical.issueCount', { count: periodical.issueCount })} />
-                        </>
+    return (
+        <Paper withBorder radius="md" className={shared.item}>
+            <Group gap="md" wrap="nowrap" align="stretch" className={shared.row}>
+                <div className={shared.cover}>
+                    <If condition={periodical.links?.image && !imgError} elseChildren={<div className={shared.coverFallback}>{icon}</div>}>
+                        <img src={periodical?.links?.image} alt="" loading="lazy" onError={() => setImgError(true)} className={shared.coverImage} />
                     </If>
-                </Group>
-            </Stack >
-        </Group>
-        <Divider />
-    </>)
-}
+                </div>
+                <Stack gap={6} py="md" style={{ flex: 1, minWidth: 0 }}>
+                    <Text component={Link} to={link} truncate="end" fw={700} size="lg" maw="85%">{periodical.title}</Text>
+                    <Box visibleFrom="sm" className={shared.description}>
+                        {periodical?.description && (
+                            <Tooltip label={periodical.description} withArrow>
+                                <Text size="sm" c="dimmed" lineClamp={2}>
+                                    {periodical.description}
+                                </Text>
+                            </Tooltip>
+                        )}
+                    </Box>
+                    <Stack gap={6} mt="auto">
+                        <Group gap="sm" wrap="wrap">
+                            <FrequencyIcon frequency={periodical.frequency} showLabel c="dimmed" size="sm" height={16} style={iconStyle} />
+                            <If condition={periodical.issueCount != null}>
+                                <>
+                                    <Divider orientation="vertical" />
+                                    <IconText size="sm" icon={<IconPages height={16} style={iconStyle} />}
+                                        text={t('periodical.issueCount', { count: periodical.issueCount })} />
+                                </>
+                            </If>
+                        </Group>
+                    </Stack>
+                </Stack>
+                <Button component={Link} to={link} variant="light" size="compact-md" visibleFrom="xs" ml="md" mr="xl"
+                    style={{ alignSelf: 'center' }}
+                    leftSection={<IconReaderText height={16} />}>
+                    {t('actions.view')}
+                </Button>
+            </Group>
+        </Paper>
+    );
+};
 
 PeriodicalListItem.propTypes = {
     libraryId: PropTypes.string,

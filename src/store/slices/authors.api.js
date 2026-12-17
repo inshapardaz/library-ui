@@ -19,7 +19,7 @@ export const authorsApi = createApi({
         pageSize = 12 }) => {
         let queryVal = query ? `&query=${query}` : "";
         if (authorType) {
-          queryVal += `authorType=${authorType}`;
+          queryVal += `&authorType=${authorType}`;
         }
         if (sortBy) {
           queryVal += `&sortBy=${sortBy}`;

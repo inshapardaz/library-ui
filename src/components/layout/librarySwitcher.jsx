@@ -126,7 +126,7 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
                     style={{ transform: linksOpened ? "rotate(180deg)" : "rotate(0)", transitionDuration: "250ms" }}
                 />
             </ActionIcon>
-            <Collapse in={linksOpened} hiddenFrom="sm">{links}</Collapse>
+            <Collapse expanded={linksOpened} hiddenFrom="sm">{links}</Collapse>
         </>);
 }
 

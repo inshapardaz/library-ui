@@ -1,3 +1,22 @@
+/* A plain <a> (e.g. a Text/Title/NavLink rendered as a react-router Link, with no Mantine Anchor
+   styling of its own) otherwise falls back to the browser's default link colours/underline and
+   :visited state. Reset those everywhere except Mantine's own Anchor component, which already
+   carries its own intentional colour via its "mantine-Anchor-root" class.
+   This lives in its own named layer so it is always the *lowest*-priority rule in the cascade,
+   regardless of specificity - any other, un-layered app CSS (a CSS module class like the site
+   header's own nav .link, for instance) overrides it automatically, while it still beats the
+   browser's user-agent stylesheet (author-origin layers always win over the UA origin). */
+@layer reset {
+    a:not(.mantine-Anchor-root) {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    a:not(.mantine-Anchor-root):visited {
+        color: inherit;
+    }
+}
+
 :root {
     --reader-theme-white-background: var(--paper-card);
     --reader-theme-white-foreground: var(--ink);

@@ -21,12 +21,18 @@ const AuthorCard = ({ libraryId, author, width }) => {
             width={width}
             meta={
                 <Group gap="md" mt="xs" wrap="nowrap">
-                    <IconText link={`/libraries/${libraryId}/explore/books?author=${author.id}`}
-                        icon={<IconBooks height={14} style={iconStyle} />} text={author.bookCount} />
-                    <IconText link={`/libraries/${libraryId}/explore/writings?author=${author.id}`}
-                        icon={<IconWritings height={14} style={iconStyle} />} text={author.articleCount} />
-                    <IconText link={`/libraries/${libraryId}/explore/poetry?author=${author.id}`}
-                        icon={<IconPoetries height={14} style={iconStyle} />} text={author.poetryCount} />
+                    {author.bookCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/books?author=${author.id}`}
+                            icon={<IconBooks height={14} style={iconStyle} />} text={author.bookCount} />
+                    )}
+                    {author.articleCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/writings?author=${author.id}`}
+                            icon={<IconWritings height={14} style={iconStyle} />} text={author.articleCount} />
+                    )}
+                    {author.poetryCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/poetry?author=${author.id}`}
+                            icon={<IconPoetries height={14} style={iconStyle} />} text={author.poetryCount} />
+                    )}
                 </Group>
             } />
     );

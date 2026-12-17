@@ -4,16 +4,17 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { Anchor, Badge, Box, Divider, Group, Paper, Progress, Stack, Text, Tooltip, useMantineTheme } from '@mantine/core';
+import { Badge, Box, Button, Divider, Group, Paper, Progress, Stack, Text, Tooltip, useMantineTheme } from '@mantine/core';
 
 // Local Imports
 import AuthorsAvatar from '@/components/authors/authorsAvatar';
-import { IconBook, IconPages, IconChapters, IconSeries, IconLanguage, IconReaderImage, IconFileEpub, IconFilePdf, IconFileMarkdown } from '@/components/icon';
+import { IconBook, IconPages, IconChapters, IconSeries, IconLanguage, IconReaderImage, IconReaderText, IconFileEpub, IconFilePdf, IconFileMarkdown } from '@/components/icon';
 import IconText from '@/components/iconText';
 import FavoriteButton from './favoriteButton';
 import If from '@/components/if';
 import BookFormat from '@/models/bookFormat';
 import BookRemoveFromShelfButton from '@/components/bookShelves/bookRemoveFromShelfButton';
+import shared from '@/components/literatureListItem.module.css';
 import classes from './bookListItem.module.css';
 //-------------------------------------
 
@@ -88,11 +89,11 @@ const BookListItem = ({ libraryId, book }) => {
     ].filter(Boolean);
 
     return (
-        <Paper withBorder radius="md" className={classes.item}>
-            <Group gap="md" wrap="nowrap" align="stretch" className={classes.row}>
-                <div className={classes.cover}>
-                    <If condition={book.links?.image && !imgError} elseChildren={<div className={classes.coverFallback}>{icon}</div>}>
-                        <img src={book?.links?.image} alt="" loading="lazy" onError={() => setImgError(true)} className={classes.coverImage} />
+        <Paper withBorder radius="md" className={shared.item}>
+            <Group gap="md" wrap="nowrap" align="stretch" className={shared.row}>
+                <div className={shared.cover}>
+                    <If condition={book.links?.image && !imgError} elseChildren={<div className={shared.coverFallback}>{icon}</div>}>
+                        <img src={book?.links?.image} alt="" loading="lazy" onError={() => setImgError(true)} className={shared.coverImage} />
                     </If>
                 </div>
                 <Stack gap={6} py="md" style={{ flex: 1, minWidth: 0 }}>
@@ -100,7 +101,7 @@ const BookListItem = ({ libraryId, book }) => {
                         <Text component={Link} to={link} truncate="end" fw={700} size="lg" maw="85%">{book.title}</Text>
                         <FavoriteButton book={book} size={20} />
                     </Group>
-                    <Box visibleFrom="sm" className={classes.description}>
+                    <Box visibleFrom="sm" className={shared.description}>
                         {book?.description && (
                             <Tooltip label={book.description} withArrow>
                                 <Text size="sm" c="dimmed" lineClamp={2}>
@@ -135,9 +136,11 @@ const BookListItem = ({ libraryId, book }) => {
                         </If>
                     </Stack>
                 </Stack>
-                <Anchor component={Link} to={link} className={classes.view} visibleFrom="xs" py="md" pr="lg">
+                <Button component={Link} to={link} variant="light" size="compact-md" visibleFrom="xs" ml="md" mr="xl"
+                    style={{ alignSelf: 'center' }}
+                    leftSection={<IconReaderText height={16} />}>
                     {t('actions.view')}
-                </Anchor>
+                </Button>
             </Group>
             {progress !== null && (
                 <Progress value={progress} size={3} radius={0} className={classes.progress}

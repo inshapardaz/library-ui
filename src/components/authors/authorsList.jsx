@@ -24,6 +24,7 @@ const AuthorsList = ({
     pageNumber,
     pageSize,
     showSearch = true,
+    showTypeToggle = true,
     searchMode = false,
 }) => {
     const { t } = useTranslation();
@@ -108,10 +109,12 @@ const AuthorsList = ({
                     pageNumber: 1,
                     sortDirection: dir,
                 }))} />
-                <AuthorTypeToggle value={authorType} onChange={onAuthorTypeChanged} />
+                {showTypeToggle && <AuthorTypeToggle value={authorType} onChange={onAuthorTypeChanged} />}
             </>
         }
-        cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 4, xl: 6 }}
+        cols={{ base: 1, xs: 2, sm: 2, md: 3, lg: 3, xl: 4 }}
+        spacing={{ base: 8, sm: 'md' }}
+        verticalSpacing={{ base: 'sm', sm: 'lg' }}
     />;
 }
 
@@ -126,6 +129,7 @@ AuthorsList.propTypes = {
     pageNumber: PropTypes.number,
     pageSize: PropTypes.number,
     showSearch: PropTypes.bool,
+    showTypeToggle: PropTypes.bool,
     searchMode: PropTypes.bool,
 }
 

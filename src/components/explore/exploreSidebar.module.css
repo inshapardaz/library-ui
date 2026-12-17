@@ -10,3 +10,23 @@
   color: var(--nw-chrome-fg);
   border-bottom: rem(1px) solid var(--nw-line);
 }
+
+/*
+ * Mantine's own NavLink hover is a hardcoded plain gray, and these are rendered with the
+ * "subtle" variant, which leaves [data-active] (the selected filter) with a transparent
+ * background - both effectively invisible. Mantine's `styles` prop can't fix this: its `styles`
+ * values are applied as an inline `style` attribute, so pseudo-selectors like `&:hover` in a
+ * theme override are silently no-ops. Targeting Mantine's own static class names here instead
+ * works, because this un-layered CSS module always wins over Mantine's `@layer mantine` rules.
+ */
+.card :global(.mantine-NavLink-root):hover {
+  background-color: light-dark(var(--mantine-color-accent-0), var(--mantine-color-dark-6));
+}
+
+.card :global(.mantine-NavLink-root)[data-active] {
+  background-color: light-dark(var(--mantine-color-accent-1), var(--mantine-color-dark-5));
+}
+
+.card :global(.mantine-NavLink-root)[data-active]:hover {
+  background-color: light-dark(var(--mantine-color-accent-2), var(--mantine-color-dark-4));
+}

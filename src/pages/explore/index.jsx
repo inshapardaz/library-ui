@@ -84,7 +84,7 @@ const ExplorePage = () => {
         setSearchParams(next);
     };
 
-    const common = { libraryId, query, sortBy, sortDirection, pageNumber, pageSize, showSearch: type !== 'books' };
+    const common = { libraryId, query, sortBy, sortDirection, pageNumber, pageSize, showSearch: !['books', 'writings', 'poetry', 'authors', 'periodicals'].includes(type) };
     // Favorite/read-history filtering is only wired up for books, writings and poetry.
     const literatureFilter = { favorite, read };
 
@@ -105,7 +105,7 @@ const ExplorePage = () => {
             category={category}
             frequency={frequency} />,
         authors: <AuthorsList {...common}
-            authorType={searchParams.get("authorType")} />,
+            authorType={searchParams.get("authorType")} showTypeToggle={false} />,
         series: <SeriesList {...common} />,
     };
 
@@ -122,7 +122,9 @@ const ExplorePage = () => {
             favorite={favorite}
             onFavorite={(value) => setExclusiveParam('favorite', value)}
             read={read}
-            onRead={(value) => setExclusiveParam('read', value)} />
+            onRead={(value) => setExclusiveParam('read', value)}
+            authorType={searchParams.get("authorType")}
+            onAuthorType={(value) => setParam('authorType', value)} />
     );
 
     return (
