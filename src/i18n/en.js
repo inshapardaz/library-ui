@@ -40,6 +40,7 @@ const en = {
         previous: "Previous",
         done: "Done",
         viewAll: "View All",
+        view: "View",
         showMore: "Show more",
         hide: "Hide",
         sortAscending: "Ascending",
@@ -159,6 +160,7 @@ const en = {
         frequency: "Frequency",
         allFrequencies: "View all",
         library: "My library",
+        filters: "Filters",
     },
     bookPage: {
         back: "Back to library",
@@ -439,6 +441,7 @@ const en = {
         seriesIndex: "Series Index",
         latestBooks: "Latest Additions",
         lastRead: "Recent Reads",
+        continueReading: "Continue Reading",
         favorites: "Favorites",
         noDescription: "No details...",
         series: {
@@ -446,6 +449,7 @@ const en = {
             placeholder: "Select series",
             indexLabel: "Book of {{name}} series",
             seriesAndIndexLabel: "Book {{index}} of {{name}} series",
+            seriesAndIndexDash: "{{index}} — {{name}}",
         },
         chapters: "Chapters",
         chapterCount_zero: "No chapter",

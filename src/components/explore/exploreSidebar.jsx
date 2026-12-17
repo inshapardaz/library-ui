@@ -3,20 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 // Ui Library imports
-import { Anchor, Badge, Group, NavLink, Skeleton, Stack, Text, TextInput, Title } from '@mantine/core';
+import { Anchor, Badge, Checkbox, Group, NavLink, Paper, Skeleton, Stack, Text, TextInput } from '@mantine/core';
 
 // Local imports
 import { useGetCategoriesQuery } from '@/store/slices/categories.api';
 import PeriodicalFrequency from '@/models/periodicalFrequency';
 import {
-    Icon,
     IconBooks,
-    IconCategory,
     IconFavorite,
-    IconNames,
     IconSearch,
     IconSliders,
 } from '@/components/icon';
+import classes from './exploreSidebar.module.css';
 
 //------------------------------
 
@@ -25,11 +23,6 @@ const COUNT_FIELD = {
     writings: 'articleCount',
     poetry: 'poetryCount',
     periodicals: 'periodicalCount',
-};
-
-const TITLE_ICONS = {
-    writings: IconNames.Writings,
-    poetry: IconNames.Poetry,
 };
 
 const TITLE_KEYS = { writings: 'header.writings', poetry: 'header.poetry' };
@@ -59,56 +52,56 @@ SidebarLink.propTypes = {
     onClick: PropTypes.func,
 };
 
+// A category (or, for periodicals, frequency) rendered as a checkbox so a whole filter group
+// reads as one list - only one is ever checked at a time, since the list is filtered by a single
+// category/frequency query param.
+const FilterCheckbox = ({ label, count, checked, onChange }) => (
+    <Checkbox
+        checked={checked}
+        onChange={onChange}
+        label={(
+            <Group justify="space-between" wrap="nowrap" gap="xs" style={{ width: '100%' }}>
+                <Text size="sm" truncate>{label}</Text>
+                {count != null && <Badge size="sm" variant="light" color="gray" circle>{count}</Badge>}
+            </Group>
+        )}
+        styles={{ body: { width: '100%' }, labelWrapper: { width: '100%' } }}
+    />
+);
+
+FilterCheckbox.propTypes = {
+    label: PropTypes.string,
+    count: PropTypes.number,
+    checked: PropTypes.bool,
+    onChange: PropTypes.func,
+};
+
 // The filters beside an Explore listing (desktop): quick links to the reader's own lists,
-// search, and the categories (or, for periodicals, the publication frequency).
-const ExploreSidebar = ({ libraryId, type, category, onCategory, query, onQuery, frequency, onFrequency }) => {
+// search, and the categories (or, for periodicals, the publication frequency) - presented as a
+// bordered "Filters" card with a collapsible section per group.
+const ExploreSidebar = ({
+    libraryId, type,
+    category, onCategory,
+    query, onQuery,
+    frequency, onFrequency,
+    favorite, onFavorite,
+    read, onRead,
+}) => {
     const { t } = useTranslation();
     const base = `/libraries/${libraryId}`;
     const { data: categories, isFetching } = useGetCategoriesQuery({ libraryId }, { skip: !libraryId });
     const field = COUNT_FIELD[type];
     const items = (categories?.data ?? []).filter((c) => c[field] > 0);
-    const total = items.reduce((sum, c) => sum + (c[field] ?? 0), 0);
-    const hasFilter = Boolean(category || query || frequency);
-
-    if (type === 'periodicals') {
-        return (
-            <Stack gap={2}>
-                <SidebarLink label={t('exploreSidebar.allFrequencies')} active={!frequency} onClick={() => onFrequency(null)} />
-                {FREQUENCIES.map((key) => (
-                    <SidebarLink key={key} label={t(`periodical.frequency.${key.toLowerCase()}`)}
-                        active={frequency === PeriodicalFrequency[key]}
-                        onClick={() => onFrequency(PeriodicalFrequency[key])} />
-                ))}
-            </Stack>
-        );
-    }
+    const hasFilter = Boolean(category || query || frequency || favorite || read);
 
     return (
-        <Stack gap="lg">
-            {type !== 'books' && (
+        <Paper withBorder radius="md" className={classes.card}>
+            <Stack gap="sm" className={classes.header}>
                 <Group gap="xs">
-                    <Icon name={TITLE_ICONS[type]} height={26} style={{ color: 'var(--mantine-primary-color-filled)' }} />
-                    <Title order={3}>{t(TITLE_KEYS[type])}</Title>
+                    <IconSliders height={18} />
+                    <Text fw={700}>{t('exploreSidebar.filters')}</Text>
                 </Group>
-            )}
-
-            <Stack gap={2}>
-                <SidebarLink icon={<IconFavorite height={18} />} label={t('myLibrary.sections.favorites')}
-                    to={`${base}/my/favorites?type=${type}`} />
                 {type === 'books' && (
-                    <SidebarLink icon={<IconBooks height={18} />} label={t('exploreSidebar.recentReads')}
-                        to={`${base}/my/history`} />
-                )}
-                <SidebarLink icon={<IconBooks height={18} />}
-                    label={type === 'books' ? t('books.allBooks') : t('literature.all', { noun: t(TITLE_KEYS[type]).toLowerCase() })}
-                    count={type === 'books' ? undefined : total}
-                    active={!hasFilter}
-                    onClick={() => { onCategory(null); onQuery(''); }} />
-            </Stack>
-
-            {type === 'books' && (
-                <Stack gap="xs">
-                    <Text fw={600} size="sm">{t('exploreSidebar.search')}</Text>
                     <TextInput
                         key={query ?? ''}
                         defaultValue={query ?? ''}
@@ -117,38 +110,54 @@ const ExploreSidebar = ({ libraryId, type, category, onCategory, query, onQuery,
                         aria-label={t('exploreSidebar.search')}
                         onKeyDown={(event) => { if (event.key === 'Enter') onQuery(event.currentTarget.value); }}
                         onBlur={(event) => { if (event.currentTarget.value !== (query ?? '')) onQuery(event.currentTarget.value); }} />
-                    <Anchor component={Link} to={`${base}/search/advanced`} size="sm" fw={600}>
-                        <Group gap={6} wrap="nowrap"><IconSliders height={16} />{t('exploreSidebar.advancedSearch')}</Group>
-                    </Anchor>
-                </Stack>
-            )}
-
-            <Stack gap="xs">
-                <Text fw={600} size="sm">{t('exploreSidebar.categories')}</Text>
-                {isFetching && <Skeleton height={28} radius="xl" />}
-                {type === 'books' ? (
-                    <Group gap="xs">
-                        {items.map((c) => (
-                            <Badge key={c.id} component="button" type="button" size="lg"
-                                variant={String(category) === String(c.id) ? 'light' : 'outline'}
-                                color={String(category) === String(c.id) ? 'accent' : 'gray'}
-                                style={{ cursor: 'pointer' }}
-                                onClick={() => onCategory(String(category) === String(c.id) ? null : c.id)}>
-                                {c.name}
-                            </Badge>
-                        ))}
-                    </Group>
-                ) : (
-                    <Stack gap={2}>
-                        {items.map((c) => (
-                            <SidebarLink key={c.id} icon={<IconCategory height={18} />} label={c.name} count={c[field]}
-                                active={String(category) === String(c.id)}
-                                onClick={() => onCategory(String(category) === String(c.id) ? null : c.id)} />
-                        ))}
-                    </Stack>
                 )}
             </Stack>
-        </Stack>
+
+            <Stack p="md" gap="lg">
+                {type === 'periodicals' ? (
+                    <Stack gap="xs">
+                        <FilterCheckbox label={t('exploreSidebar.allFrequencies')} checked={!frequency} onChange={() => onFrequency(null)} />
+                        {FREQUENCIES.map((key) => (
+                            <FilterCheckbox key={key} label={t(`periodical.frequency.${key.toLowerCase()}`)}
+                                checked={frequency === PeriodicalFrequency[key]}
+                                onChange={() => onFrequency(PeriodicalFrequency[key])} />
+                        ))}
+                    </Stack>
+                ) : (
+                    <>
+                        <Stack gap={2}>
+                            <SidebarLink icon={<IconFavorite height={18} />} label={t('myLibrary.sections.favorites')}
+                                active={favorite === 'true'}
+                                onClick={() => onFavorite(favorite !== 'true')} />
+                            {type === 'books' && (
+                                <SidebarLink icon={<IconBooks height={18} />} label={t('exploreSidebar.recentReads')}
+                                    active={read === 'true'}
+                                    onClick={() => onRead(read !== 'true')} />
+                            )}
+                            <SidebarLink icon={<IconBooks height={18} />}
+                                label={type === 'books' ? t('books.allBooks') : t('literature.all', { noun: t(TITLE_KEYS[type]).toLowerCase() })}
+                                active={!hasFilter}
+                                onClick={() => { onCategory(null); onQuery(''); onFavorite(false); onRead(false); }} />
+                        </Stack>
+
+                        {type === 'books' && (
+                            <Anchor component={Link} to={`${base}/search/advanced`} size="sm" fw={600}>
+                                <Group gap={6} wrap="nowrap"><IconSliders height={16} />{t('exploreSidebar.advancedSearch')}</Group>
+                            </Anchor>
+                        )}
+
+                        {isFetching && <Skeleton height={28} radius="xl" />}
+                        <Stack gap="xs">
+                            {items.map((c) => (
+                                <FilterCheckbox key={c.id} label={c.name} count={c[field]}
+                                    checked={String(category) === String(c.id)}
+                                    onChange={() => onCategory(String(category) === String(c.id) ? null : c.id)} />
+                            ))}
+                        </Stack>
+                    </>
+                )}
+            </Stack>
+        </Paper>
     );
 };
 
@@ -161,6 +170,10 @@ ExploreSidebar.propTypes = {
     onQuery: PropTypes.func.isRequired,
     frequency: PropTypes.string,
     onFrequency: PropTypes.func,
+    favorite: PropTypes.string,
+    onFavorite: PropTypes.func.isRequired,
+    read: PropTypes.string,
+    onRead: PropTypes.func.isRequired,
 };
 
 export default ExploreSidebar;

@@ -27,7 +27,7 @@ const HomePage = () => {
     ].filter(([, value]) => value > 0);
 
     return (
-        <Container size="lg" py="xl">
+        <Container size="xl" py="xl">
             <SimpleGrid cols={{ base: 1, md: 2 }} spacing="xl" mb="xl">
                 <Stack gap="md" justify="center">
                     <Badge variant="light" color="accent" size="lg" w="fit-content">{t('landing.badge')}</Badge>

@@ -17,6 +17,7 @@ import { IconNames, IconBooks, IconAdd, IconEdit } from '@/components/icon';
 import BooksList from "@/components/books/booksList";
 import IconText from "@/components/iconText";
 import PageHeader, { PageHeaderSkeleton } from "@/components/pageHeader";
+import PageContent from "@/components/pageContent";
 import If from "@/components/if";
 import BookShelfEditForm from '@/components/bookShelves/bookShelfEditForm';
 import BookShelfAddBook from '../../components/bookShelves/bookShelfAddBook';
@@ -81,18 +82,20 @@ const BookShelvePage = () => {
                 </BookShelfAddBook>
             ]} />
 
-        <Card withBorder>
-            <BooksList
-                libraryId={libraryId}
-                bookShelf={bookShelf?.id}
-                query={query}
-                sortBy="seriesIndex"
-                sortDirection={sortDirection}
-                pageNumber={pageNumber}
-                pageSize={pageSize}
-                showSearch
-                showTitle={false} />
-        </Card>
+        <PageContent>
+            <Card withBorder>
+                <BooksList
+                    libraryId={libraryId}
+                    bookShelf={bookShelf?.id}
+                    query={query}
+                    sortBy="seriesIndex"
+                    sortDirection={sortDirection}
+                    pageNumber={pageNumber}
+                    pageSize={pageSize}
+                    showSearch
+                    showTitle={false} />
+            </Card>
+        </PageContent>
     </Container >);
 }
 

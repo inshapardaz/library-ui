@@ -1,0 +1,4 @@
+.root {
+  max-width: var(--container-size-xl);
+  margin-inline: auto;
+}

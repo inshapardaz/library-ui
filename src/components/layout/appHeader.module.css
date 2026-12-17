@@ -1,8 +1,10 @@
 .header {
+  position: relative;
+  z-index: 1;
   height: rem(64px);
   padding-inline: var(--mantine-spacing-lg);
   background-color: var(--nw-chrome-bg);
-  border-bottom: rem(3px) solid var(--nw-chrome-rule);
+  box-shadow: 0 rem(4px) rem(10px) rgba(0, 0, 0, 0.18);
 }
 
 .brand {

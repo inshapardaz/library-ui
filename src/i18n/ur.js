@@ -64,6 +64,7 @@ const ur = {
         previous: "پچھلا",
         done: "مکمل",
         viewAll: "تمام دیکھیں",
+        view: "دیکھیں",
         showMore: "مزید دیکھیں",
         hide: "چھپائیں"
     },
@@ -181,6 +182,7 @@ const ur = {
         frequency: "اشاعت کا وقفہ",
         allFrequencies: "سب دیکھیں",
         library: "میری لائبریری",
+        filters: "فلٹرز",
     },
     bookPage: {
         back: "لائبریری میں واپس",
@@ -464,6 +466,7 @@ const ur = {
         seriesIndex: "سلسلے میں ترتیب",
         latestBooks: "نئی کتب",
         lastRead: "زیر مطالعہ کتب",
+        continueReading: "مطالعہ جاری رکھیں",
         favorites: "پسندیدہ",
         noDescription: "تفصیل دستیاب نہیں۔۔۔",
         series: {
@@ -471,6 +474,7 @@ const ur = {
             placeholder: "کتاب  کس سلسے سے ہے",
             indexLabel: "{{name}} سلسلے کی کتاب",
             seriesAndIndexLabel: "{{name}} سلسلے کی کتاب {{index}}",
+            seriesAndIndexDash: "{{name}} — {{index}}",
         },
         chapters: "ابواب",
         chapterCount_zero: "باب موجود نہیں",

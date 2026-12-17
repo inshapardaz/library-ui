@@ -8,6 +8,7 @@ import { useDebouncedValue } from "@mantine/hooks";
 
 // Local imports
 import BooksList from "@/components/books/booksList";
+import PageContent from "@/components/pageContent";
 import { useGetCategoriesQuery } from "@/store/slices/categories.api";
 import { SortDirection } from "@/models";
 // -----------------------------------------
@@ -49,6 +50,7 @@ const AdvancedSearchPage = () => {
 
     return (
         <Container fluid px="lg" pt="md">
+            <PageContent>
             <Flex gap="xl" align="flex-start" direction={{ base: 'column', md: 'row' }}>
                 <Stack w={{ base: '100%', md: 300 }} style={{ flexShrink: 0 }} gap="sm">
                     <Group justify="space-between">
@@ -98,6 +100,7 @@ const AdvancedSearchPage = () => {
                         viewToggleKey="advanced-search-view" />
                 </Box>
             </Flex>
+            </PageContent>
         </Container>
     );
 };

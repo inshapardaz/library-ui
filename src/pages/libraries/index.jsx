@@ -8,6 +8,7 @@ import { Card, Container } from "@mantine/core";
 import { SortDirection } from "@/models";
 import LibrariesList from "@/components/library/librariesList";
 import PageHeader from "@/components/pageHeader";
+import PageContent from "@/components/pageContent";
 import { IconNames } from '@/components/icon';
 
 // -----------------------------------------
@@ -26,15 +27,17 @@ const LibraryHomePage = () => {
             breadcrumbs={[
                 { title: t('header.home'), href: `/libraries/}`, icon: IconNames.Home },
             ]} />
-        <Card withBorder>
-            <LibrariesList
-                query={query}
-                sortBy={sortBy}
-                sortDirection={sortDirection}
-                pageNumber={pageNumber}
-                pageSize={pageSize}
-                showSearch />
-        </Card>
+        <PageContent>
+            <Card withBorder>
+                <LibrariesList
+                    query={query}
+                    sortBy={sortBy}
+                    sortDirection={sortDirection}
+                    pageNumber={pageNumber}
+                    pageSize={pageSize}
+                    showSearch />
+            </Card>
+        </PageContent>
     </Container >
     );
 }

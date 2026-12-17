@@ -5,19 +5,18 @@ import { Link } from 'react-router-dom';
 
 // Ui Library imports
 import {
+    ActionIcon,
     Text,
     Button,
     UnstyledButton,
-    Group,
     Collapse,
-    Center,
     Card,
     Anchor,
     SimpleGrid,
     Divider,
     Popover,
+    Group,
     Breadcrumbs,
-    Space
 }
     from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
@@ -34,7 +33,9 @@ import {
 import If from '@/components/if';
 //------------------------------------
 
-const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) => {
+// The chevron beside the library name in the header: its own click target (split from the name,
+// which is a plain link to the library's home) that opens the library switcher popover/popup.
+const LibrarySwitcher = ({ library, onClick = () => { } }) => {
     const { t } = useTranslation();
     const [opened, setOpened] = useState(false);
     const [linksOpened, { toggle: toggleLinks }] = useDisclosure(false);
@@ -68,12 +69,10 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
 
     return (
         <>
-            <Popover width={600} position="bottom" radius="md" shadow="md" mx="md" disabled={isFetching} withinPortal visibleFrom="sm"
+            <Popover width={600} position="bottom-start" radius="md" shadow="md" disabled={isFetching} withinPortal visibleFrom="sm"
                 onChange={setOpened}>
                 <Popover.Target>
-                    <Center className={className}>
-                        {children}
-                        <Space w="xs" />
+                    <ActionIcon variant="subtle" size="md" aria-label={t('nav.switchLibrary')}>
                         <IconChevronDown
                             size={14}
                             style={{
@@ -81,7 +80,7 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
                                 transitionDuration: "250ms"
                             }}
                         />
-                    </Center>
+                    </ActionIcon>
                 </Popover.Target>
 
                 <Popover.Dropdown style={{ overflow: 'hidden' }}>
@@ -121,15 +120,17 @@ const LibrarySwitcher = ({ className, library, onClick = () => { }, children }) 
                     </If>
                 </Popover.Dropdown>
             </Popover>
-            <UnstyledButton className={classes.link} onClick={toggleLinks} hiddenFrom="sm">
-                {children}
-            </UnstyledButton>
+            <ActionIcon variant="subtle" size="md" onClick={toggleLinks} hiddenFrom="sm" aria-label={t('nav.switchLibrary')}>
+                <IconChevronDown
+                    size={14}
+                    style={{ transform: linksOpened ? "rotate(180deg)" : "rotate(0)", transitionDuration: "250ms" }}
+                />
+            </ActionIcon>
             <Collapse in={linksOpened} hiddenFrom="sm">{links}</Collapse>
         </>);
 }
 
 LibrarySwitcher.propTypes = {
-    className: PropTypes.string,
     library: PropTypes.shape({
         id: PropTypes.number,
         name: PropTypes.string,
@@ -138,7 +139,6 @@ LibrarySwitcher.propTypes = {
         })
     }),
     onClick: PropTypes.func,
-    children: PropTypes.any,
 };
 
 export default LibrarySwitcher;

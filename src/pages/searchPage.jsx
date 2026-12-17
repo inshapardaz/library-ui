@@ -10,6 +10,7 @@ import { updateLinkToSearchPage } from '@/utils';
 import parseSearchQuery from '@/utils/searchQueryParser';
 import { IconNames, IconBooks, IconAuthors, IconSeries, IconPeriodicals, IconWritings, IconPoetries } from '@/components/icon'
 import PageHeader from "@/components/pageHeader";
+import PageContent from "@/components/pageContent";
 import BooksList from "@/components/books/booksList";
 import AuthorsList from "@/components/authors/authorsList";
 import WritingsList from "@/components/writings/writingsList";
@@ -55,6 +56,7 @@ const SearchPage = () => {
             breadcrumbs={[
                 { title: t('header.home'), href: `/libraries/${libraryId}`, icon: IconNames.Home }
             ]} />
+        <PageContent>
         <Card withBorder mx="md">
             <Card.Section withBorder inheritPadding py="xs">
                 {section === "books"
@@ -142,6 +144,7 @@ const SearchPage = () => {
                 </Tabs.Panel>
             </Tabs>
         </Card>
+        </PageContent>
     </>
     );
 };

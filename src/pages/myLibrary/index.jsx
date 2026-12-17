@@ -7,6 +7,7 @@ import { Card, Container, Stack, Tabs } from "@mantine/core";
 // Local Import
 import { MY_LIBRARY_SECTIONS } from "@/utils/legacyRedirects";
 import PageHeader from "@/components/pageHeader";
+import PageContent from "@/components/pageContent";
 import { IconNames } from '@/components/icon';
 import LastReadBooks from "@/components/books/lastReadBooks";
 import BookShelvesList from "@/components/bookShelves/bookShelvesList";
@@ -53,18 +54,20 @@ const MyLibraryPage = () => {
                 breadcrumbs={[
                     { title: t('header.home'), href: `/libraries/${libraryId}`, icon: IconNames.Home }
                 ]} />
-            <Stack mx="md" gap="md">
-                <Tabs value={section} onChange={(value) => navigate(`/libraries/${libraryId}/my/${value}`)}>
-                    <Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
-                        {MY_LIBRARY_SECTIONS.map((name) => (
-                            <Tabs.Tab key={name} value={name}>{t(`myLibrary.sections.${name}`)}</Tabs.Tab>
-                        ))}
-                    </Tabs.List>
-                </Tabs>
-                <Card withBorder>
-                    {content[section]}
-                </Card>
-            </Stack>
+            <PageContent>
+                <Stack mx="md" gap="md">
+                    <Tabs value={section} onChange={(value) => navigate(`/libraries/${libraryId}/my/${value}`)}>
+                        <Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
+                            {MY_LIBRARY_SECTIONS.map((name) => (
+                                <Tabs.Tab key={name} value={name}>{t(`myLibrary.sections.${name}`)}</Tabs.Tab>
+                            ))}
+                        </Tabs.List>
+                    </Tabs>
+                    <Card withBorder>
+                        {content[section]}
+                    </Card>
+                </Stack>
+            </PageContent>
         </Container>
     );
 };

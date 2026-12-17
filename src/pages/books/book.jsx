@@ -97,7 +97,7 @@ const BookPage = () => {
     const chapterNumber = book.readProgress?.progressType === 'Chapter' && chapterPosition >= 0 ? chapterPosition + 1 : null;
 
     return (
-        <Container size="lg" mt="md">
+        <Container size="xl" mt="md">
             <Anchor component={Link} to={`/libraries/${libraryId}/explore/books`} size="sm" c="inherit">
                 ← {t('bookPage.back')}
             </Anchor>

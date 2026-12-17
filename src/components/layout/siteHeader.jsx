@@ -51,9 +51,10 @@ const SiteHeader = () => {
                 <Group justify="space-between" h="100%" wrap="nowrap" gap="md">
                     <Group h="100%" gap="lg" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
                         <Logo home />
-                        {inLibrary && count > 1
-                            ? <LibrarySwitcher className={classes.brand} library={library}>{brand}</LibrarySwitcher>
-                            : <NavLink to={inLibrary ? base : '/'} className={classes.brand} end>{brand}</NavLink>}
+                        <Group gap={2} wrap="nowrap">
+                            <NavLink to={inLibrary ? base : '/'} className={classes.brand} end>{brand}</NavLink>
+                            {inLibrary && count > 1 && <LibrarySwitcher library={library} />}
+                        </Group>
 
                         {inLibrary && (
                             <Group h="100%" gap={0} visibleFrom="md" wrap="nowrap" component="nav"

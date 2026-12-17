@@ -29,9 +29,7 @@
      --ink / --ink-soft                      text
      --nw-line                               hairline borders
      --nw-chrome-*                           header + footer bar (bg, text, muted text, highlight, rule)
-     --nw-hero-*                             the library home hero band
-     --nw-cta-*                              the hero's primary call-to-action
-     --nw-accent-ink                         active tab / "view all" link colour
+     --nw-accent-ink                         active tab / "view all" link colour / category dropdown badge
      --nw-mono-*                             the page header's monogram badge
      --nw-reader-dark                        the reader's dark page
    --------------------------------------------------------------------------------------------- */
@@ -58,14 +56,6 @@
     --nw-chrome-fg-soft: #e9ddc2;
     --nw-chrome-highlight: var(--gold-soft);
     --nw-chrome-rule: var(--gold);
-    --nw-hero-bg: radial-gradient(1200px 500px at 15% -10%, rgba(184, 134, 58, .35), transparent 60%),
-        linear-gradient(155deg, var(--spine) 0%, var(--spine-dark) 78%);
-    --nw-hero-fg: #fbf6ea;
-    --nw-hero-fg-soft: #e9ddc2;
-    --nw-hero-highlight: var(--gold-soft);
-    --nw-cta-bg: var(--gold);
-    --nw-cta-bg-hover: var(--gold-soft);
-    --nw-cta-fg: var(--spine-dark);
     --nw-accent-ink: var(--oxblood);
     --nw-mono-bg: var(--spine);
     --nw-mono-fg: var(--gold-soft);
@@ -89,7 +79,7 @@
    تیرہ (Dark), آفتابی (Sunny) and مہتابی (Solarised). Each fixes its own light/dark colour
    scheme (see FORCED_COLOR_SCHEME in theme/index.js) — there is no separate dark-mode toggle;
    choosing a theme chooses its scheme too. Matches main-site's styles/appearance.css, extended
-   with this app's hero/cta/mono/reader-dark variables. */
+   with this app's mono/reader-dark variables. */
 
 /* White — روشن: vajehyab's light theme. */
 :root[data-nw-theme='white'] {
@@ -106,13 +96,6 @@
     --nw-chrome-fg-soft: #6b7280;
     --nw-chrome-highlight: #2f6fdb;
     --nw-chrome-rule: #e5e7eb;
-    --nw-hero-bg: #202124;
-    --nw-hero-fg: #fbf6ea;
-    --nw-hero-fg-soft: rgba(251, 246, 234, .75);
-    --nw-hero-highlight: #2f6fdb;
-    --nw-cta-bg: #2f6fdb;
-    --nw-cta-bg-hover: #4d85e0;
-    --nw-cta-fg: #ffffff;
     --nw-accent-ink: #2f6fdb;
     --nw-mono-bg: #f3f4f6;
     --nw-mono-fg: #2f6fdb;
@@ -137,13 +120,6 @@
     --nw-chrome-fg-soft: #8b93a1;
     --nw-chrome-highlight: #5b9bf0;
     --nw-chrome-rule: #232b36;
-    --nw-hero-bg: #05070a;
-    --nw-hero-fg: #fbf6ea;
-    --nw-hero-fg-soft: rgba(251, 246, 234, .75);
-    --nw-hero-highlight: #5b9bf0;
-    --nw-cta-bg: #5b9bf0;
-    --nw-cta-bg-hover: #7fb2f5;
-    --nw-cta-fg: #05070a;
     --nw-accent-ink: #5b9bf0;
     --nw-mono-bg: #05070a;
     --nw-mono-fg: #5b9bf0;
@@ -168,13 +144,6 @@
     --nw-chrome-fg-soft: #8a7a63;
     --nw-chrome-highlight: #b5451b;
     --nw-chrome-rule: #b5451b;
-    --nw-hero-bg: linear-gradient(135deg, #2e2013, #4a331d);
-    --nw-hero-fg: #fbf6ea;
-    --nw-hero-fg-soft: rgba(251, 246, 234, .75);
-    --nw-hero-highlight: #dd7a46;
-    --nw-cta-bg: #b5451b;
-    --nw-cta-bg-hover: #d35a2a;
-    --nw-cta-fg: #fbf6ea;
     --nw-accent-ink: #b5451b;
     --nw-mono-bg: #d8c9a0;
     --nw-mono-fg: #b5451b;
@@ -199,13 +168,6 @@
     --nw-chrome-fg-soft: #8fa9a8;
     --nw-chrome-highlight: #e08a4a;
     --nw-chrome-rule: #c8692f;
-    --nw-hero-bg: #0d2023;
-    --nw-hero-fg: #fbf6ea;
-    --nw-hero-fg-soft: rgba(251, 246, 234, .75);
-    --nw-hero-highlight: #e08a4a;
-    --nw-cta-bg: #e08a4a;
-    --nw-cta-bg-hover: #eba06a;
-    --nw-cta-fg: #0d2023;
     --nw-accent-ink: #e08a4a;
     --nw-mono-bg: #0d2023;
     --nw-mono-fg: #e08a4a;

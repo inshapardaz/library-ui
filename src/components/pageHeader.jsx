@@ -34,6 +34,11 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
     const [imgError, setImgError] = useState(false);
 
     return (<div className={classes.band}>
+        <If condition={!imageLink || imgError}>
+            <Box visibleFrom="sm" className={classes.bgIcon}>
+                <Icon name={defaultIcon} height={rem(160)} />
+            </Box>
+        </If>
         <If condition={breadcrumbs && breadcrumbs.length > 0}>
             <Breadcrumbs className={classes.crumbs}>
                 {breadcrumbs.map((item, index) => (
@@ -55,10 +60,10 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
             align="flex-end"
             direction="row"
             wrap="wrap"
+            style={{ position: 'relative', zIndex: 1 }}
         >
-            <Box visibleFrom='sm'>
-                <If condition={imageLink && !imgError}
-                    elseChildren={<span className={classes.mono}><Icon name={defaultIcon} height={rem(28)} /></span>}>
+            <If condition={imageLink && !imgError}>
+                <Box visibleFrom='sm'>
                     <Image
                         src={imageLink}
                         h={96}
@@ -68,8 +73,8 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
                         fit="contain"
                         onError={() => setImgError(true)}
                     />
-                </If>
-            </Box>
+                </Box>
+            </If>
             <Stack gap={4}>
                 <Group>
                     <Title order={2}>{title}</Title>

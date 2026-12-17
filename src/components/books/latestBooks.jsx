@@ -41,19 +41,13 @@ const LatestBooks = ({ libraryId }) => {
             </Center>)
     } else if (books?.data && books.data.length > 0) {
         content = (<Carousel
-            slideSize={{
-                base: '46%',
-                sm: '50%',
-                md: '33.333333%',
-                lg: '20%',
-
-            }}
-            slideGap="md"
+            slideSize="auto"
+            slideGap="sm"
             loop
             align="start"
         >
             {books.data.map((book) => (
-                <Carousel.Slide key={book.id}><BookCard libraryId={libraryId} book={book} /></Carousel.Slide>
+                <Carousel.Slide key={book.id}><BookCard libraryId={libraryId} book={book} width={200} /></Carousel.Slide>
             ))}
         </Carousel>);
     } else {
