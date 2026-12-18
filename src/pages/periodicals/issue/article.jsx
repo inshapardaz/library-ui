@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
 import { ActionIcon, Breadcrumbs, Button, Center, Container, Group, rem, Skeleton, Text } from '@mantine/core';
-import { useDisclosure, useFullscreenElement } from '@mantine/hooks';
+import { useDisclosure, useFullscreen } from '@mantine/hooks';
 import moment from "moment";
 
 // Local Import
@@ -26,7 +26,7 @@ const IssueArticlePage = () => {
     const language = searchParams.get("language") ?? 'ur';
     const readerTheme = useSelector(state => state.ui.readerTheme);
 
-    const { ref, toggle, fullscreen } = useFullscreenElement();
+    const { ref, toggle, fullscreen } = useFullscreen();
     const [settingsOpened, { open: openSetings, close: closeSettings }] = useDisclosure(false);
 
     const {
