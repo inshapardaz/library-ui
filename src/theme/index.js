@@ -73,7 +73,10 @@ export const createAppTheme = (variant = DEFAULT_THEME) => createTheme({
                 }),
             },
         }),
-        Tabs: Tabs.extend({ defaultProps: { color: 'accent' } }),
+        // The underline/outline border is hardcoded to Mantine's own gray scale (keyed off
+        // light/dark colour scheme only), same issue as Divider below - point it at the theme's
+        // own line colour instead so it matches every theme, not just the two Mantine knows about.
+        Tabs: Tabs.extend({ defaultProps: { color: 'accent' }, styles: { root: { '--tab-border-color': 'var(--nw-line)' } } }),
         // The root's track background is hardcoded to a plain gray in Mantine's own styles
         // (keyed off light/dark colour scheme, not the `color` prop), so every theme - sunny
         // included, which forces the light scheme - needs it pointed at the theme's own sunken

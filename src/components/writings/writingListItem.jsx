@@ -56,7 +56,7 @@ const WritingListItem = ({ libraryId, writing }) => {
                         </If>
                     </Stack>
                 </Stack>
-                <Button component={Link} to={link} variant="light" size="compact-md" visibleFrom="xs" ml="md" mr="xl"
+                <Button component={Link} to={link} variant="light" size="compact-md" visibleFrom="xs" ms="md" me="xl"
                     style={{ alignSelf: 'center' }}
                     leftSection={<IconReaderText height={16} />}>
                     {t('literature.read')}

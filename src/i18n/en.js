@@ -19,6 +19,9 @@ const en = {
     footer: {
         copyrights: "Copyrights Nawishta. All rights reserved.",
     },
+    settings: {
+        title: "Settings",
+    },
     actions: {
         seeMore: "See More...",
         list: "List",
@@ -140,6 +143,7 @@ const en = {
         nastaleeq: "Nastaleeq",
         naskh: "Naskh",
         language: "Switch language",
+        languageTitle: "Language",
     },
     literature: {
         read: "Read",
@@ -180,6 +184,7 @@ const en = {
         pages: "Pages {{from}}–{{to}}",
         files: "Files",
         read: "Read",
+        description: "Description",
         bookmarks: "Bookmarks",
         noBookmarks: "No bookmarks yet",
         details: "Details",
@@ -210,7 +215,7 @@ const en = {
         available: "Available libraries",
         signInToOpen: "Sign in to open a library",
         public: "Public",
-        members: "Members",
+        members: "Members Only",
         open: "Open library",
         books: "{{count}} books",
         authors: "{{count}} authors",
@@ -767,10 +772,17 @@ const en = {
         empty: {
             title: "No issues",
         },
+        findIssue: {
+            title: "Find issue",
+            action: "Go to issue",
+        },
     },
     issue: {
         readIssue: "Read issue",
         articlesTab: "Articles",
+        empty: {
+            title: "Issue not found",
+        },
         articleCount_zero: "No article",
         articleCount_one: "1 article",
         articleCount_other: "{{count}} articles",
@@ -823,6 +835,8 @@ const en = {
         },
         files: {
             title: "Files",
+            read: "Read",
+            download: "Download",
             empty: {
                 title: "No file found",
             },

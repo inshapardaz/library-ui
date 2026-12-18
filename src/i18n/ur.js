@@ -43,6 +43,9 @@ const ur = {
     footer: {
         copyrights: "نوشتہ۔ تمام حقوق محفوظ ہیں",
     },
+    settings: {
+        title: "ترتیبات",
+    },
     actions: {
         seeMore: "مزید دیکھیں۔۔۔",
         list: "فہرست",
@@ -162,6 +165,7 @@ const ur = {
         nastaleeq: "نستعلیق",
         naskh: "نسخ",
         language: "زبان تبدیل کریں",
+        languageTitle: "زبان",
     },
     literature: {
         read: "پڑھیں",
@@ -202,6 +206,7 @@ const ur = {
         pages: "صفحات {{from}}–{{to}}",
         files: "فائلیں",
         read: "پڑھیں",
+        description: "تفصیل",
         bookmarks: "بک مارکس",
         noBookmarks: "ابھی کوئی بک مارک نہیں",
         details: "تفصیلات",
@@ -232,7 +237,7 @@ const ur = {
         available: "دستیاب لائبریریاں",
         signInToOpen: "لائبریری کھولنے کے لیے لاگ ان کریں",
         public: "عوامی",
-        members: "ارکان",
+        members: "صرف ارکان",
         open: "لائبریری کھولیں",
         books: "{{count}} کتابیں",
         authors: "{{count}} مصنفین",
@@ -794,10 +799,17 @@ const ur = {
         empty: {
             title: "شمارے دستیاب نہیں ہیں",
         },
+        findIssue: {
+            title: "شمارہ تلاش کریں",
+            action: "شمارے پر جائیں",
+        },
     },
     issue: {
         readIssue: "شمارہ پڑھیں",
         articlesTab: "مضامین",
+        empty: {
+            title: "شمارہ نہیں ملا",
+        },
         articleCount_zero: "مضمون موجود نہیں",
         articleCount_one: "1 مضمون",
         articleCount_other: "{{count}} مضامین",
@@ -851,6 +863,8 @@ const ur = {
         },
         files: {
             title: "دستاویزات",
+            read: "پڑھیں",
+            download: "ڈاؤن لوڈ",
             empty: {
                 title: "دستاویز دستیاب نہیں",
             },

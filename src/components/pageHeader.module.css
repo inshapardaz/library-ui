@@ -36,3 +36,17 @@
     -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 100%);
     mask-image: linear-gradient(to right, #000 0%, transparent 100%);
 }
+
+.bgImage {
+    display: block;
+    height: rem(160px);
+    width: auto;
+    object-fit: contain;
+}
+
+.corner {
+    position: absolute;
+    inset-inline-end: var(--mantine-spacing-md);
+    top: var(--mantine-spacing-md);
+    z-index: 2;
+}

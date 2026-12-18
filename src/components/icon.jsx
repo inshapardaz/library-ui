@@ -94,6 +94,7 @@ export const IconNames = {
     FileEpub: "fileEpub",
     FilePdf: "filePdf",
     FileMarkdown: "fileMarkdown",
+    Download: "download",
 };
 //-------------------------------------
 
@@ -190,6 +191,7 @@ const iconTheme = {
         fileEpub: "book-2",
         filePdf: "file-type-pdf",
         fileMarkdown: "markdown",
+        download: "download",
     }
 };
 //-------------------------------------
@@ -291,6 +293,7 @@ export const IconSliders = (props) => getIcon(IconNames.Sliders, props)
 export const IconBookmark = (props) => getIcon(IconNames.Bookmark, props)
 export const IconFile = (props) => getIcon(IconNames.File, props)
 export const IconNewspaper = (props) => getIcon(IconNames.Newspaper, props)
+export const IconDownload = (props) => getIcon(IconNames.Download, props)
 
 
 export const Icon = ({ name, ...rest }) => <IconifyIcon icon={getIconName(name)} {...rest} />

@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 
 // UI library import
 import { ActionIcon, Breadcrumbs, Button, Center, Container, Drawer, Group, Image, rem, Skeleton, Stack, useMantineTheme } from "@mantine/core";
-import { useDisclosure, useFullscreen } from '@mantine/hooks';
+import { useDisclosure, useFullscreenElement } from '@mantine/hooks';
 
 // Local imports
 import { languages } from '@/i18n';
@@ -23,7 +23,7 @@ const BookReaderPage = () => {
     const { t } = useTranslation();
     const theme = useMantineTheme();
     const navigate = useNavigate();
-    const { ref, toggle, fullscreen } = useFullscreen();
+    const { ref, toggle, fullscreen } = useFullscreenElement();
     const [opened, { open, close }] = useDisclosure(false);
     const { libraryId, bookId } = useParams();
     const [searchParams] = useSearchParams();

@@ -49,7 +49,7 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
     }
 
     const links = libraries ? libraries.data.map((item) => (
-        <UnstyledButton key={item.id} className={classes.item} onClick={onClick}
+        <UnstyledButton key={item.id} className={classes.item} onClick={() => { setOpened(false); onClick(); }}
             component={Link} to={`/libraries/${item.id}`}>
             <IconLibrary height={16} />
             <Text size="sm" fw={500} truncate>
@@ -62,7 +62,7 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
         { title: t('header.libraries'), href: '/libraries' },
         { title: library?.name, href: '#' },
     ].map((item, index) => (
-        <Link to={item.href} key={index} className={classes.title}>
+        <Link to={item.href} key={index} className={classes.title} onClick={() => setOpened(false)}>
             {item.title}
         </Link>
     ));
@@ -70,9 +70,9 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
     return (
         <>
             <Popover width={600} position="bottom-start" radius="md" shadow="md" disabled={isFetching} withinPortal visibleFrom="sm"
-                onChange={setOpened}>
+                opened={opened} onChange={setOpened}>
                 <Popover.Target>
-                    <ActionIcon variant="subtle" size="md" aria-label={t('nav.switchLibrary')}>
+                    <ActionIcon variant="subtle" size="md" aria-label={t('nav.switchLibrary')} onClick={() => setOpened((o) => !o)}>
                         <IconChevronDown
                             size={14}
                             style={{
@@ -87,7 +87,7 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
                     <Card radius="md" className={classes.card}>
                         <Group justify="space-between">
                             <Breadcrumbs visibleFrom="lg">{items}</Breadcrumbs>
-                            <Anchor size="xs" component={Link} to={'/libraries'} c="dimmed" style={{ lineHeight: 1 }}>
+                            <Anchor size="xs" component={Link} to={'/libraries'} c="dimmed" style={{ lineHeight: 1 }} onClick={() => setOpened(false)}>
                                 {t('libraries.viewAll')}
                             </Anchor>
                         </Group>
@@ -112,6 +112,7 @@ const LibrarySwitcher = ({ library, onClick = () => { } }) => {
                                 </div>
                                 <Button variant="default"
                                     component={Link}
+                                    onClick={() => setOpened(false)}
                                     to={library?.links?.update ? `https://editor.nawishta.co.uk/libraries/${library.id}` : "https://editor.nawishta.co.uk/"}>
                                     {t('header.libraryEditor')}
                                 </Button>

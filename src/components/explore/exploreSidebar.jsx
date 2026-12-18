@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 // Ui Library imports
-import { Anchor, CloseButton, Group, NavLink, Paper, Skeleton, Stack, Text, TextInput } from '@mantine/core';
+import { Anchor, CloseButton, Group, Paper, Skeleton, Stack, Text, TextInput } from '@mantine/core';
 
 // Local imports
 import { useGetCategoriesQuery } from '@/store/slices/categories.api';
@@ -18,6 +18,7 @@ import {
     IconSliders,
     IconWriting,
 } from '@/components/icon';
+import SidebarLink from '@/components/sidebarLink';
 import classes from './exploreSidebar.module.css';
 
 //------------------------------
@@ -37,29 +38,6 @@ const AUTHOR_TYPES = [
     { value: 'writer', labelKey: 'exploreSidebar.writerType', icon: <IconWriting height={18} /> },
     { value: 'poet', labelKey: 'exploreSidebar.poetType', icon: <IconPoetries height={18} /> },
 ];
-
-const SidebarLink = ({ icon, label, count, active, to, onClick }) => (
-    <NavLink
-        component={to ? Link : undefined}
-        to={to}
-        onClick={onClick}
-        active={active}
-        label={label}
-        leftSection={icon}
-        rightSection={count != null ? <Text size="xs" c="dimmed">{count}</Text> : null}
-        variant="subtle"
-        style={{ borderRadius: 'var(--mantine-radius-sm)' }}
-    />
-);
-
-SidebarLink.propTypes = {
-    icon: PropTypes.node,
-    label: PropTypes.string,
-    count: PropTypes.number,
-    active: PropTypes.bool,
-    to: PropTypes.string,
-    onClick: PropTypes.func,
-};
 
 // The filters beside an Explore listing (desktop): quick links to the reader's own lists,
 // search, and the categories (or, for periodicals, the publication frequency) - presented as a

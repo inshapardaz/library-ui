@@ -24,7 +24,6 @@ const IssuesList = ({
     const location = useLocation();
     const [searchParams] = useSearchParams();
 
-    const query = searchParams.get("query");
     const year = searchParams.get("year") ?? "title";
     const sortBy = searchParams.get("sortBy") ?? "issueDate";
     const sortDirection = searchParams.get("sortDirection") ?? SortDirection.Ascending;
@@ -39,7 +38,6 @@ const IssuesList = ({
     } = useGetIssuesQuery({
         libraryId,
         periodicalId,
-        query,
         year,
         volumeNumber,
         sortBy,
@@ -58,6 +56,7 @@ const IssuesList = ({
         errorDetail={t('issues.error.loading.detail')}
         showViewToggle={true}
         viewToggleKey='issues-list-view'
+        defaultView="list"
         cardRender={issue => (<IssueCard libraryId={libraryId} key={issue.id} issue={issue} frequency={frequency} />)}
         listItemRender={issue => (<IssueListItem libraryId={libraryId} key={issue.id} issue={issue} frequency={frequency} />)}
         onReload={refetch}
@@ -66,11 +65,6 @@ const IssuesList = ({
             pageSize: pageSize,
         }))}
         showSearch={false}
-        searchValue={query}
-        onSearchChanged={search => navigate(updateLinkToIssuePage(location, {
-            pageNumber: 1,
-            query: search,
-        }))}
         extraFilters={
             <SortDirectionToggle value={sortDirection} onChange={dir => navigate(updateLinkToIssuePage(location, {
                 pageNumber: 1,

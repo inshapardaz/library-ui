@@ -1,15 +1,18 @@
 
-import { useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { ActionIcon, Center, Container, Group, rem, Skeleton, Text } from '@mantine/core';
-import { useDisclosure, useFullscreen } from '@mantine/hooks';
+import { ActionIcon, Breadcrumbs, Button, Center, Container, Group, rem, Skeleton, Text } from '@mantine/core';
+import { useDisclosure, useFullscreenElement } from '@mantine/hooks';
+import moment from "moment";
 
 // Local Import
-import { useGetArticleQuery, useGetArticleContentsQuery } from '@/store/slices/issues.api';
-import { IconFullScreen, IconFullScreenExit, IconSettings } from '@/components/icon';
+import { useGetPeriodicalByIdQuery } from '@/store/slices/periodicals.api';
+import { useGetIssueQuery, useGetArticleQuery, useGetArticleContentsQuery } from '@/store/slices/issues.api';
+import { IconFullScreen, IconFullScreenExit, IconPeriodical, IconIssue, IconSettings } from '@/components/icon';
+import { getDateFormatFromFrequency } from '@/utils';
 import Error from '@/components/error';
 import ReaderSetting from "@/components/reader/ebook/readerSettings";
 import MarkdownReader from "@/components/reader/ebook/markdownReader";
@@ -23,8 +26,24 @@ const IssueArticlePage = () => {
     const language = searchParams.get("language") ?? 'ur';
     const readerTheme = useSelector(state => state.ui.readerTheme);
 
-    const { ref, toggle, fullscreen } = useFullscreen();
+    const { ref, toggle, fullscreen } = useFullscreenElement();
     const [settingsOpened, { open: openSetings, close: closeSettings }] = useDisclosure(false);
+
+    const {
+        data: periodical
+    } = useGetPeriodicalByIdQuery({
+        libraryId,
+        periodicalId
+    });
+
+    const {
+        data: issue
+    } = useGetIssueQuery({
+        libraryId,
+        periodicalId,
+        volumeNumber,
+        issueNumber,
+    });
 
     const {
         refetch: refetchArticle,
@@ -67,8 +86,22 @@ const IssueArticlePage = () => {
         return (<Center h={100}><Text>{t('issue.article.empty.detail')}</Text></Center>);
     }
 
+    const issueLink = `/libraries/${libraryId}/periodicals/${periodicalId}/volumes/${volumeNumber}/issues/${issueNumber}`;
+    const issueTitle = moment(issue?.issueDate).format(getDateFormatFromFrequency(periodical?.frequency));
+
+    const items = [
+        (<Button variant="transparent" color="gray" size="compact-sm" component={Link} to={`/libraries/${libraryId}/periodicals/${periodicalId}`} leftSection={<IconPeriodical />} key='periodical'>
+            {periodical?.title}
+        </Button>),
+        (<Button variant="transparent" color="gray" size="compact-sm" component={Link} to={issueLink} leftSection={<IconIssue />} key='issue'>
+            {issueTitle}
+        </Button>),
+        (<Text key='article' fw={500} c="dimmed" px="xs">{article?.title}</Text>),
+    ]
+
     return (<Container fluid ref={ref} className={`markdownReaderTheme--${readerTheme}`}>
         <Group justify="space-between" wrap="nowrap">
+            <Breadcrumbs>{items}</Breadcrumbs>
             <Group wrap="nowrap">
                 <ActionIcon onClick={openSetings} size={36} variant="default">
                     <IconSettings />

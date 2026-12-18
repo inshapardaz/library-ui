@@ -1,16 +1,14 @@
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
 import { useTranslation } from "react-i18next";
 
 // Ui Library Imports
-import { Avatar, Center, List, rem, Skeleton, Space, Stack, Text, Title } from '@mantine/core';
+import { Center, Skeleton, Stack, Text } from '@mantine/core';
 
 // Local imports
 import { useGetIssueArticlesQuery } from '@/store/slices/issues.api';
 import Error from '@/components/error';
-//------------------------------
-
-const PRIMARY_COL_HEIGHT = rem(300);
+import IssueArticleListItem from './issueArticleListItem';
+import ListTitle from '@/components/listTitle';
 //------------------------------
 
 const IssueArticlesList = ({
@@ -33,35 +31,42 @@ const IssueArticlesList = ({
         issueNumber,
     });
 
+    const title = <ListTitle title={t('issue.articles.title')} />;
+
     if (isFetching) {
-        return (<Skeleton height={PRIMARY_COL_HEIGHT} radius="md" />);
+        return (<Stack gap="sm">
+            {title}
+            {Array(6).fill(1).map((_, index) => <Skeleton key={index} height={64} radius="md" />)}
+        </Stack>);
     }
     if (isError) {
-        return (<Error title={t('book.error.loading.title')}
-            detail={t('book.error.loading.detail')}
-            onRetry={refetch} />)
+        return (<Stack gap="sm">
+            {title}
+            <Error title={t('issue.articles.errors.loading.title')}
+                detail={t('issue.articles.errors.loading.subTitle')}
+                onRetry={refetch} />
+        </Stack>);
     }
-
-
     if (!articles || !articles.data || articles.data.length < 1) {
-        return (<Center h={100}><Text>{t('book.chapterCount', { count: 0 })}</Text></Center>);
+        return (<Stack gap="sm">
+            {title}
+            <Center h={100}><Text c="dimmed">{t('issue.articles.empty.title')}</Text></Center>
+        </Stack>);
     }
 
-    return (<Stack>
-        <Title order={3}>{t('book.chapters')}</Title>
-        <Space h="md" />
-        <List size="lg" spacing="md"> {articles.data.map((article =>
-            <List.Item key={article.id}
-                icon={
-                    <Avatar color="cyan" radius="xl">{article.sequenceNumber}</Avatar>
-                }>
-                <Text component={Link} to={`/libraries/${libraryId}/periodicals/${periodicalId}/volumes/${volumeNumber}/issues/${issueNumber}/articles/${article.sequenceNumber}`}>
-                    {article.title}
-                </Text>
-            </List.Item>
-        ))}
-        </List>
-    </Stack>);
+    return (
+        <Stack gap="sm">
+            {title}
+            {articles.data.map((article) => (
+                <IssueArticleListItem key={article.id}
+                    libraryId={libraryId}
+                    periodicalId={periodicalId}
+                    volumeNumber={volumeNumber}
+                    issueNumber={issueNumber}
+                    article={article} />
+            ))}
+        </Stack>
+    );
 }
 
 IssueArticlesList.propTypes = {
@@ -69,7 +74,6 @@ IssueArticlesList.propTypes = {
     periodicalId: PropTypes.string,
     volumeNumber: PropTypes.string,
     issueNumber: PropTypes.string,
-    showTitle: PropTypes.bool,
 }
 
 export default IssueArticlesList;

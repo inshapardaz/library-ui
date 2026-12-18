@@ -1,22 +1,25 @@
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 // UI Library Import
-import { Badge, Button, Card, Center, Group, rem, Skeleton, Text } from "@mantine/core";
+import { Box, Container, Divider, Flex, Group, Stack, Text } from "@mantine/core";
 import moment from "moment";
 
 // Local Import
 import { useGetPeriodicalByIdQuery } from '@/store/slices/periodicals.api';
 import { useGetIssueQuery } from "@/store/slices/issues.api";
-import { Icon, IconNames, IconReaderText } from '@/components/icon';
-import { getDateFormatFromFrequency } from '@/utils';
-import IssueArticlesList from "@/components/periodicals//issues/articles/issueArticlesList";
-import DetailTemplate from "@/components/detail/detailTemplate";
+import { IconNames, IconPages, IconIssueArticle, IconVolumeNumber, IconIssueNumber } from '@/components/icon';
+import IconText from '@/components/iconText';
+import PageHeader, { PageHeaderSkeleton } from '@/components/pageHeader';
+import PageContent from '@/components/pageContent';
 import ShareButton from "@/components/detail/shareButton";
+import IssueArticlesList from "@/components/periodicals/issues/articles/issueArticlesList";
+import IssueFiles from "@/components/periodicals/issues/issueFiles";
 import Error from '@/components/error';
+import If from '@/components/if';
+import Img from '@/components/img';
+import { getDateFormatFromFrequency } from '@/utils';
 
-// -----------------------------------------
-const PRIMARY_COL_HEIGHT = rem(300);
 // -----------------------------------------
 const IssuePage = () => {
     const { t } = useTranslation();
@@ -32,8 +35,8 @@ const IssuePage = () => {
     const {
         refetch,
         data: issue,
-        isError,
-        isFetching,
+        error: errorLoadingIssue,
+        isFetching: loadingIssue,
     } = useGetIssueQuery({
         libraryId,
         periodicalId,
@@ -41,59 +44,69 @@ const IssuePage = () => {
         issueNumber,
     });
 
-    if (isFetching) {
-        return (<Skeleton height={PRIMARY_COL_HEIGHT} radius="md" />);
+    if (loadingIssue) {
+        return (<Container my="md"><PageHeaderSkeleton /></Container>);
     }
-    if (isError) {
-        return (<Error title={t('book.error.loading.title')}
-            detail={t('book.error.loading.detail')}
-            onRetry={refetch} />)
+    if (errorLoadingIssue) {
+        return (<Container fluid mt="sm">
+            <Error title={t('book.error.loading.title')}
+                detail={t('book.error.loading.detail')}
+                onRetry={refetch} />
+        </Container>)
     }
     if (!issue) {
-        return (<Center h={100}><Text>Not Found</Text></Center>);
+        return (<Container fluid mt="sm"><Text>{t('issue.empty.title')}</Text></Container>);
     }
 
     const title = moment(issue.issueDate).format(getDateFormatFromFrequency(periodical?.frequency));
+    const iconStyle = { color: 'var(--mantine-color-dark-2)' };
 
+    return (<Container fluid>
+        <PageHeader
+            title={title}
+            defaultIcon={IconNames.Issue}
+            inlineSubTitle
+            subTitle={
+                <Group gap="sm" wrap="wrap">
+                    <IconText icon={<IconVolumeNumber height={16} style={iconStyle} />}
+                        text={t('issue.volumeNumber.title', { volumeNumber: issue.volumeNumber })}
+                        link={`/libraries/${libraryId}/periodicals/${periodicalId}/volumes/${issue.volumeNumber}`} />
+                    <Divider orientation="vertical" />
+                    <IconText icon={<IconIssueNumber height={16} style={iconStyle} />}
+                        text={t('issue.issueNumber.title', { issueNumber: issue.issueNumber })} />
+                    <If condition={issue.pageCount > 0}>
+                        <><Divider orientation="vertical" /><IconText icon={<IconPages height={16} style={iconStyle} />} text={t('issue.pageCount', { count: issue.pageCount })} /></>
+                    </If>
+                    <If condition={issue.articleCount > 0}>
+                        <><Divider orientation="vertical" /><IconText icon={<IconIssueArticle height={16} style={iconStyle} />} text={t('issue.articleCount', { count: issue.articleCount })} /></>
+                    </If>
+                </Group>
+            }
+            breadcrumbs={[
+                { title: t('header.home'), href: `/libraries/${libraryId}`, icon: IconNames.Home },
+                { title: t('header.periodicals'), href: `/libraries/${libraryId}/explore/periodicals`, icon: IconNames.Periodicals },
+                { title: periodical?.title, href: `/libraries/${libraryId}/periodicals/${periodicalId}`, icon: IconNames.Periodical },
+            ]}
+            cornerAction={<ShareButton title={`${periodical?.title ?? ''} - ${title}`} />} />
 
-    return (<DetailTemplate
-        title={periodical?.title ?? ''}
-        subTitle={t('issue.issueNumber.title', { issueNumber: issue.issueNumber }) + ' · ' + title}
-        image={issue.links?.image}
-        fallbackIcon={<Icon name={IconNames.Issue} height={rem(72)} style={{ color: 'var(--mantine-color-accent-4)' }} />}
-        breadcrumbs={[
-            { title: t('header.periodicals'), href: `/libraries/${libraryId}/explore/periodicals`, icon: IconNames.Periodical },
-            { title: periodical?.title, href: `/libraries/${libraryId}/periodicals/${periodicalId}`, icon: IconNames.Periodical },
-        ]}
-        meta={
-            <Group gap="xs">
-                {periodical?.frequency && <Badge variant="light">{t(`periodical.frequency.${periodical.frequency.toLowerCase()}`)}</Badge>}
-                <Badge variant="light" color="violet">{t('issue.articleCount', { count: issue.articleCount })}</Badge>
-                <Badge variant="outline" color="gray">{t('issue.pageCount', { count: issue.pageCount })}</Badge>
-            </Group>
-        }
-        primaryAction={issue.articleCount > 0 ? (
-            <Button component={Link}
-                to={`/libraries/${libraryId}/periodicals/${periodicalId}/volumes/${volumeNumber}/issues/${issueNumber}/articles/1`}
-                leftSection={<IconReaderText />}>
-                {t('issue.readIssue')}
-            </Button>
-        ) : null}
-        secondaryActions={[<ShareButton key="issue-share-button" title={`${periodical?.title} - ${title}`} />]}
-        tabs={[{
-            value: 'contents',
-            label: t('issue.articlesTab'),
-            content: (
-                <Card withBorder>
+        <PageContent>
+            <Flex gap="xl" align="flex-start" px="lg" py="md">
+                <Box visibleFrom="md" w={280} style={{ flexShrink: 0 }}>
+                    <Stack gap="xl">
+                        <Img src={issue.links?.image} radius="md" alt={title} />
+                        <IssueFiles issue={issue} />
+                    </Stack>
+                </Box>
+                <Stack gap="xl" style={{ flex: 1, minWidth: 0 }}>
                     <IssueArticlesList
                         libraryId={libraryId}
                         periodicalId={periodicalId}
                         volumeNumber={volumeNumber}
-                        issueNumber={issueNumber}
-                        showSearch
-                        showTitle={false} />
-                </Card>)
-        }]} />);
+                        issueNumber={issueNumber} />
+                </Stack>
+            </Flex>
+        </PageContent>
+    </Container>);
 }
 
 export default IssuePage;

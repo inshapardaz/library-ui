@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 
 // Ui Library Import
 import { ActionIcon, Breadcrumbs, Button, Container, Grid, Group, rem, Skeleton } from "@mantine/core";
-import { useDisclosure, useFullscreen } from "@mantine/hooks";
+import { useDisclosure, useFullscreenElement } from "@mantine/hooks";
 
 // Local imports
 import { useGetArticleQuery, useGetArticleContentsQuery } from "@/store/slices/articles.api";
@@ -39,7 +39,7 @@ const PoetryPage = () => {
     const language = searchParams.get("language") ?? 'ur';
     const readerTheme = useSelector(state => state.ui.readerTheme);
 
-    const { ref, toggle, fullscreen } = useFullscreen();
+    const { ref, toggle, fullscreen } = useFullscreenElement();
     const [settingsOpened, { open: openSetings, close: closeSettings }] = useDisclosure(false);
 
     const {

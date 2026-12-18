@@ -8,7 +8,6 @@ import { Divider, Group, NavLink, Stack, Text } from '@mantine/core';
 
 // Local imports
 import { LibraryContext } from '@/contexts';
-import useLibraryCount from '@/hooks/useLibraryCount';
 import LanguageToggle from './languageToggle';
 import Profile from './profile';
 import { IconLibrary, IconLibraryEditor, IconDictionary, IconFont, IconTools } from '@/components/icon';
@@ -27,17 +26,14 @@ const EXTERNAL_TOOLS = [
 const MoreContent = ({ compact = false, onNavigate = () => { } }) => {
     const { t } = useTranslation();
     const { library } = useContext(LibraryContext) ?? {};
-    const { count } = useLibraryCount();
     const editorLink = library?.links?.update
         ? `https://editor.nawishta.co.uk/libraries/${library.id}`
         : null;
 
     return (
         <Stack gap="xs">
-            {count > 1 && (
-                <NavLink component={Link} to="/libraries" label={t('nav.switchLibrary')}
-                    leftSection={<IconLibrary height="20px" />} onClick={onNavigate} />
-            )}
+            <NavLink component={Link} to="/libraries" label={t('nav.switchLibrary')}
+                leftSection={<IconLibrary height="20px" />} onClick={onNavigate} />
             <Text size="xs" c="dimmed" px="sm">{t('nav.externalTools')}</Text>
             {EXTERNAL_TOOLS.map((tool) => (
                 <NavLink key={tool.key} component="a" href={tool.href} label={t(`header.${tool.key}`)}

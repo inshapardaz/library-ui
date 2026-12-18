@@ -1,56 +1,13 @@
 .footer {
-    background-color: var(--nw-chrome-footer-bg);
-    border-top: rem(1px) solid var(--nw-chrome-rule);
-  }
+  background-color: var(--nw-chrome-footer-bg);
+  border-top: rem(1px) solid var(--nw-chrome-rule);
+}
 
-  .inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: var(--mantine-spacing-xl);
-    padding-bottom: var(--mantine-spacing-xl);
+.inner {
+  padding-top: var(--mantine-spacing-xs);
+  padding-bottom: var(--mantine-spacing-xs);
+}
 
-    @media (max-width: $mantine-breakpoint-xs) {
-      flex-direction: column;
-    }
-  }
-
-  .inner :global(.mantine-Title-root) {
-    color: var(--nw-chrome-fg);
-  }
-
-  .inner :global(.mantine-ActionIcon-root),
-  .inner :global(.mantine-Button-root[data-variant='transparent']),
-  .inner :global(.mantine-UnstyledButton-root) {
-    --ai-color: var(--nw-chrome-fg);
-    --button-color: var(--nw-chrome-fg);
-    color: var(--nw-chrome-fg);
-  }
-
-  /* Bordered-square controls (appearance/language) sit transparent on the bar, outlined in its
-     soft text colour, matching main-site's footer. */
-  .inner :global(.mantine-ActionIcon-root[data-variant='default']) {
-    --ai-bg: transparent;
-    background: transparent;
-    --ai-bd: rem(1px) solid var(--nw-chrome-fg-soft);
-  }
-
-  .inner :global(.mantine-Anchor-root) {
-    color: var(--nw-chrome-fg-soft);
-
-    @mixin hover {
-      color: var(--nw-chrome-highlight);
-    }
-  }
-
-  .links {
-    @media (max-width: $mantine-breakpoint-xs) {
-      margin-top: var(--mantine-spacing-md);
-    }
-  }
-
-  .appearance {
-    @media (max-width: $mantine-breakpoint-xs) {
-      margin-top: var(--mantine-spacing-md);
-    }
-  }
+.inner :global(.mantine-Text-root) {
+  color: var(--nw-chrome-fg-soft);
+}
