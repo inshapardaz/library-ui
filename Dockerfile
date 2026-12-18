@@ -2,6 +2,11 @@ FROM node:18-alpine as build
 
 WORKDIR /app
 
+# node:18-alpine ships npm 9, which has a bug resolving platform-specific
+# optional dependencies (e.g. @rollup/rollup-linux-x64-musl) from the lockfile
+# (npm/cli#4828) - upgrade npm before installing to avoid it.
+RUN npm install -g npm@10
+
 # Install packages
 COPY package.json ./
 COPY package-lock.json ./
