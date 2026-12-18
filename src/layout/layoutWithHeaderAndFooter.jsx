@@ -15,7 +15,7 @@ const Shell = () => {
             <AppShell.Header>
                 <SiteHeader />
             </AppShell.Header>
-            <AppShell.Main pt={`calc(${rem(64)} + var(--mantine-spacing-md))`} pb='var(--mantine-spacing-md)' className="pageBackgound">
+            <AppShell.Main pt={`calc(${rem(64)} + var(--mantine-spacing-md))`} pb='var(--mantine-spacing-md)' className="pageBackground">
                 <LibraryOutlet />
             </AppShell.Main>
             <AppFooter />

@@ -90,7 +90,11 @@ export const IconNames = {
     Sliders: "sliders",
     Bookmark: "bookmark",
     File: "file",
-    Newspaper: "newspaper"
+    Newspaper: "newspaper",
+    FileEpub: "fileEpub",
+    FilePdf: "filePdf",
+    FileMarkdown: "fileMarkdown",
+    Download: "download",
 };
 //-------------------------------------
 
@@ -180,10 +184,14 @@ const iconTheme = {
         monitor: "device-desktop",
         palette: "palette",
         check: "check",
-        sliders: "adjustments-horizontal",
+        sliders: "filter",
         bookmark: "bookmark",
         file: "file-text",
         newspaper: "news",
+        fileEpub: "book-2",
+        filePdf: "file-type-pdf",
+        fileMarkdown: "markdown",
+        download: "download",
     }
 };
 //-------------------------------------
@@ -241,6 +249,9 @@ export const IconFavorite = (props) => getIcon(IconNames.Heart, props)
 export const IconFavoriteFill = (props) => getIcon(IconNames.HeartFill, props)
 export const IconReaderImage = (props) => getIcon(IconNames.ImageReader, props)
 export const IconReaderText = (props) => getIcon(IconNames.TextReader, props)
+export const IconFileEpub = (props) => getIcon(IconNames.FileEpub, props)
+export const IconFilePdf = (props) => getIcon(IconNames.FilePdf, props)
+export const IconFileMarkdown = (props) => getIcon(IconNames.FileMarkdown, props)
 export const IconLeft = (props) => getIcon(IconNames.ChevronLeft, props)
 export const IconRight = (props) => getIcon(IconNames.ChevronRight, props)
 export const IconReaderViewScroll = (props) => getIcon(IconNames.ReaderScrollView, props)
@@ -282,6 +293,7 @@ export const IconSliders = (props) => getIcon(IconNames.Sliders, props)
 export const IconBookmark = (props) => getIcon(IconNames.Bookmark, props)
 export const IconFile = (props) => getIcon(IconNames.File, props)
 export const IconNewspaper = (props) => getIcon(IconNames.Newspaper, props)
+export const IconDownload = (props) => getIcon(IconNames.Download, props)
 
 
 export const Icon = ({ name, ...rest }) => <IconifyIcon icon={getIconName(name)} {...rest} />

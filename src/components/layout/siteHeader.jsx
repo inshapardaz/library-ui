@@ -9,7 +9,6 @@ import { Box, Drawer, Group, Text } from '@mantine/core';
 // Local imports
 import classes from './appHeader.module.css';
 import { LibraryContext } from '@/contexts';
-import useLibraryCount from '@/hooks/useLibraryCount';
 import Logo from '@/components/logo';
 import SearchBox from '@/components/search/searchBox';
 import LibrarySwitcher from './librarySwitcher';
@@ -17,6 +16,7 @@ import Profile from './profile';
 import MoreContent from './moreContent';
 import CategoriesMenu from './categoriesMenu';
 import AppSwitcher from './appSwitcher';
+import SettingsDrawer from './settingsDrawer';
 
 //----------------------------------------------
 
@@ -35,7 +35,6 @@ const NAV_ITEMS = [
 const SiteHeader = () => {
     const { t } = useTranslation();
     const { libraryId, library } = useContext(LibraryContext) ?? {};
-    const { count } = useLibraryCount();
     const inLibrary = Boolean(libraryId && library);
     const base = `/libraries/${libraryId}`;
 
@@ -51,9 +50,10 @@ const SiteHeader = () => {
                 <Group justify="space-between" h="100%" wrap="nowrap" gap="md">
                     <Group h="100%" gap="lg" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
                         <Logo home />
-                        {inLibrary && count > 1
-                            ? <LibrarySwitcher className={classes.brand} library={library}>{brand}</LibrarySwitcher>
-                            : <NavLink to={inLibrary ? base : '/'} className={classes.brand} end>{brand}</NavLink>}
+                        <Group gap={2} wrap="nowrap">
+                            <NavLink to={inLibrary ? base : '/'} className={classes.brand} end>{brand}</NavLink>
+                            {inLibrary && <LibrarySwitcher library={library} />}
+                        </Group>
 
                         {inLibrary && (
                             <Group h="100%" gap={0} visibleFrom="md" wrap="nowrap" component="nav"
@@ -82,6 +82,7 @@ const SiteHeader = () => {
                     <Group gap="xs" wrap="nowrap">
                         <AppSwitcher />
                         {inLibrary && <SearchBox />}
+                        <Box visibleFrom="md"><SettingsDrawer /></Box>
                         <Box visibleFrom="md"><Profile /></Box>
                     </Group>
                 </Group>

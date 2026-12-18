@@ -1,8 +1,10 @@
 .header {
+  position: relative;
+  z-index: 1;
   height: rem(64px);
   padding-inline: var(--mantine-spacing-lg);
   background-color: var(--nw-chrome-bg);
-  border-bottom: rem(3px) solid var(--nw-chrome-rule);
+  box-shadow: 0 rem(4px) rem(10px) rgba(0, 0, 0, 0.18);
 }
 
 .brand {
@@ -76,9 +78,13 @@
 }
 
 /* Icon buttons (search, profile, language, dark-mode, appearance) sit directly on the spine-green
-   bar, so they need light text/icon colour regardless of each component's own default. */
+   bar, so they need light text/icon colour regardless of each component's own default. Excludes
+   .link: CategoriesMenu's nav trigger (Books/Writings/Poetry) is itself an UnstyledButton, and
+   without this exclusion its equal-specificity plain colour here would beat .link's own
+   colour/hover-highlight rules, making it brighter than - and not highlighting on hover like -
+   the other nav items (Authors/Series/My Library), which are plain links instead. */
 .header :global(.mantine-ActionIcon-root),
-.header :global(.mantine-UnstyledButton-root) {
+.header :global(.mantine-UnstyledButton-root):not(.link) {
   --ai-color: var(--nw-chrome-fg);
   color: var(--nw-chrome-fg);
 }

@@ -12,6 +12,7 @@ import { useGetBooksQuery } from '@/store/slices/books.api';
 import { SortDirection } from "@/models";
 import { IconRefreshAlert } from '@/components/icon';
 import BookCard from './bookCard';
+import ContinueReadingCard from './continueReadingCard';
 import classes from '@/components/home/shelfSection.module.css';
 //------------------------------
 const LastReadBooks = ({ libraryId }) => {
@@ -27,44 +28,45 @@ const LastReadBooks = ({ libraryId }) => {
         sortDirection: SortDirection.Descending
     });
 
-    let content = null;
     if (isFetching) {
-        content = (
+        return (
             <Center h={100}>
                 <LoadingOverlay visible={true} loaderProps={{ children: <Loader size={30} /> }} />
-            </Center>)
-    } else if (error) {
-        content = (
+            </Center>);
+    }
+
+    if (error) {
+        return (
             <Center h={100}>
                 <Button rightSection={<IconRefreshAlert />} onClick={refetch}>{t('actions.retry')}</Button>
-            </Center>)
-    } else if (books?.data && books.data.length > 0) {
-        content = (<Carousel
-            slideSize={{
-                base: '46%',
-                sm: '50%',
-                md: '33.333333%',
-                lg: '20%',
-
-            }}
-            slideGap="md"
-            loop
-            align="start"
-        >
-            {books.data.map((book) => (
-                <Carousel.Slide key={book.id}><BookCard libraryId={libraryId} book={book} /></Carousel.Slide>
-            ))}
-        </Carousel>);
-    } else {
-        content = (<Center h={100}><Text>{t('books.empty')}</Text></Center>)
+            </Center>);
     }
+
+    if (!books?.data || books.data.length === 0) {
+        return (<Center h={100}><Text>{t('books.empty')}</Text></Center>);
+    }
+
+    const [current, ...rest] = books.data;
+
     return (<Box>
         <Stack>
-            <Group justify="space-between">
-                <Title order={3}>{t('book.lastRead')}</Title>
-                <Anchor className={classes.viewAll} component={Link} underline="hover" to={`/libraries/${libraryId}/my/history`}>{t('actions.viewAll')}</Anchor>
-            </Group>
-            {content}
+            <ContinueReadingCard libraryId={libraryId} book={current} />
+            {rest.length > 0 && (<>
+                <Group justify="space-between">
+                    <Title order={4}>{t('book.lastRead')}</Title>
+                    <Anchor className={classes.viewAll} component={Link} underline="hover" to={`/libraries/${libraryId}/my/history`}>{t('actions.viewAll')}</Anchor>
+                </Group>
+                <Carousel
+                    slideSize="auto"
+                    slideGap="sm"
+                    loop
+                    align="start"
+                >
+                    {rest.map((book) => (
+                        <Carousel.Slide key={book.id}><BookCard libraryId={libraryId} book={book} width={200} /></Carousel.Slide>
+                    ))}
+                </Carousel>
+            </>)}
             <Divider my="md" />
         </Stack>
     </Box>)

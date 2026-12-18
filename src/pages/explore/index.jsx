@@ -1,9 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 // Ui library imports
-import { Box, Container, Flex, Stack, Tabs, Title } from "@mantine/core";
+import { Box, Container, Flex, Stack, Tabs } from "@mantine/core";
 
 // Local Import
 import { SortDirection } from "@/models";
@@ -12,12 +11,13 @@ import CategoryChips from "@/components/explore/categoryChips";
 import ExploreSidebar from "@/components/explore/exploreSidebar";
 import { hasExploreSidebar } from "@/components/explore/exploreTypes";
 import BooksList from "@/components/books/booksList";
-import LastReadBooks from "@/components/books/lastReadBooks";
 import WritingsList from "@/components/writings/writingsList";
 import PoetryList from "@/components/poetry/poetryList";
 import PeriodicalsList from "@/components/periodicals/periodicalsList";
 import AuthorsList from "@/components/authors/authorsList";
 import SeriesList from "@/components/series/seriesList";
+import PageHeader from "@/components/pageHeader";
+import PageContent from "@/components/pageContent";
 import { IconNames, Icon } from '@/components/icon';
 // -----------------------------------------
 
@@ -51,7 +51,6 @@ const ExplorePage = () => {
     const { libraryId, type } = useParams();
     const navigate = useNavigate();
     const [searchParams, setSearchParams] = useSearchParams();
-    const user = useSelector((state) => state.auth.user);
 
     if (!EXPLORE_TYPES.includes(type)) {
         return <Navigate to={`/libraries/${libraryId}/explore/books`} replace />;
@@ -60,6 +59,8 @@ const ExplorePage = () => {
     const query = searchParams.get("query");
     const category = searchParams.get("category");
     const frequency = searchParams.get("frequency");
+    const favorite = searchParams.get("favorite");
+    const read = searchParams.get("read");
     const sortBy = searchParams.get("sortBy") ?? (type === 'periodicals' ? "title" : "name");
     const sortDirection = searchParams.get("sortDirection") ?? SortDirection.Ascending;
     const pageNumber = parseInt(searchParams.get("pageNumber") ?? "1", 10);
@@ -73,26 +74,38 @@ const ExplorePage = () => {
         setSearchParams(next);
     };
 
-    const common = { libraryId, query, sortBy, sortDirection, pageNumber, pageSize, showSearch: type !== 'books' };
+    // Favorite and read-history are mutually exclusive with each other (and reset on "All").
+    const setExclusiveParam = (key, value) => {
+        const next = new URLSearchParams(searchParams);
+        const other = key === 'favorite' ? 'read' : 'favorite';
+        if (value) next.set(key, 'true'); else next.delete(key);
+        next.delete(other);
+        next.delete('pageNumber');
+        setSearchParams(next);
+    };
+
+    const common = { libraryId, query, sortBy, sortDirection, pageNumber, pageSize, showSearch: !['books', 'writings', 'poetry', 'authors', 'periodicals'].includes(type) };
+    // Favorite/read-history filtering is only wired up for books, writings and poetry.
+    const literatureFilter = { favorite, read };
 
     const lists = {
-        books: <BooksList {...common} showTitle={false}
+        books: <BooksList {...common} {...literatureFilter} showTitle={false} defaultView="list"
             author={searchParams.get("author")}
             category={category}
             bookShelf={searchParams.get("bookShelf")}
             series={searchParams.get("series")}
             status={searchParams.get("status")} />,
-        writings: <WritingsList {...common} showTitle={false}
+        writings: <WritingsList {...common} {...literatureFilter} showTitle={false}
             author={searchParams.get("author")}
             category={category} />,
-        poetry: <PoetryList {...common} showTitle={false}
+        poetry: <PoetryList {...common} {...literatureFilter} showTitle={false}
             author={searchParams.get("author")}
             category={category} />,
         periodicals: <PeriodicalsList {...common} showTitle={false}
             category={category}
             frequency={frequency} />,
         authors: <AuthorsList {...common}
-            authorType={searchParams.get("authorType")} />,
+            authorType={searchParams.get("authorType")} showTypeToggle={false} />,
         series: <SeriesList {...common} />,
     };
 
@@ -105,36 +118,51 @@ const ExplorePage = () => {
             query={query}
             onQuery={(value) => setParam('query', value)}
             frequency={frequency}
-            onFrequency={(value) => setParam('frequency', value)} />
+            onFrequency={(value) => setParam('frequency', value)}
+            favorite={favorite}
+            onFavorite={(value) => setExclusiveParam('favorite', value)}
+            read={read}
+            onRead={(value) => setExclusiveParam('read', value)}
+            authorType={searchParams.get("authorType")}
+            onAuthorType={(value) => setParam('authorType', value)} />
     );
 
     return (
-        <Container fluid px="lg" pt="md">
-            <Stack gap="md" hiddenFrom="md" mb="md">
-                <Tabs value={type} onChange={(value) => navigate(`/libraries/${libraryId}/explore/${value}`)}>
-                    <Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
-                        {EXPLORE_TYPES.map((tab) => (
-                            <Tabs.Tab key={tab} value={tab} leftSection={<Icon name={TAB_ICONS[tab]} height="18px" />}>
-                                {t(TAB_LABEL_KEYS[tab])}
-                            </Tabs.Tab>
-                        ))}
-                    </Tabs.List>
-                </Tabs>
-                {CATEGORY_TYPES.includes(type) && (
-                    <CategoryChips libraryId={libraryId} type={type} selected={category}
-                        onSelect={(id) => setParam('category', id)} />
-                )}
-            </Stack>
+        <Container fluid>
+            <PageHeader
+                title={t(TAB_LABEL_KEYS[type])}
+                defaultIcon={TAB_ICONS[type]}
+                breadcrumbs={[
+                    { title: t('header.home'), href: `/libraries/${libraryId}` },
+                    { title: t(TAB_LABEL_KEYS[type]), href: `/libraries/${libraryId}/explore/${type}` },
+                ]} />
 
-            <Flex gap="xl" align="flex-start">
-                {sidebar && <Box visibleFrom="md" w={240} style={{ flexShrink: 0 }}>{sidebar}</Box>}
-                <Stack gap="xl" style={{ flex: 1, minWidth: 0 }}>
-                    {type === 'books' && user && !query && !category && <LastReadBooks libraryId={libraryId} />}
-                    {type === 'books' && <Title order={2}>{t('exploreSidebar.library')}</Title>}
-                    {['authors', 'series', 'periodicals'].includes(type) && <Title order={2} visibleFrom="md">{t(TAB_LABEL_KEYS[type])}</Title>}
-                    {lists[type]}
+            <PageContent>
+                <Stack px="lg" py="md">
+                    <Stack gap="md" hiddenFrom="md">
+                        <Tabs value={type} onChange={(value) => navigate(`/libraries/${libraryId}/explore/${value}`)}>
+                            <Tabs.List style={{ flexWrap: 'nowrap', overflowX: 'auto' }}>
+                                {EXPLORE_TYPES.map((tab) => (
+                                    <Tabs.Tab key={tab} value={tab} leftSection={<Icon name={TAB_ICONS[tab]} height="18px" />}>
+                                        {t(TAB_LABEL_KEYS[tab])}
+                                    </Tabs.Tab>
+                                ))}
+                            </Tabs.List>
+                        </Tabs>
+                        {CATEGORY_TYPES.includes(type) && (
+                            <CategoryChips libraryId={libraryId} type={type} selected={category}
+                                onSelect={(id) => setParam('category', id)} />
+                        )}
+                    </Stack>
+
+                    <Flex gap="xl" align="flex-start">
+                        {sidebar && <Box visibleFrom="md" w={280} style={{ flexShrink: 0 }}>{sidebar}</Box>}
+                        <Stack gap="xl" style={{ flex: 1, minWidth: 0 }}>
+                            {lists[type]}
+                        </Stack>
+                    </Flex>
                 </Stack>
-            </Flex>
+            </PageContent>
         </Container>
     );
 };

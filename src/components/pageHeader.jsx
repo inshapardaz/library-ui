@@ -29,11 +29,20 @@ export const PageHeaderSkeleton = () => {
 }
 
 //----------------------------------
-const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcrumbs = [], actions = [] }) => {
+const PageHeader = ({ title, subTitle, inlineSubTitle = false, details, imageLink, bgImage, defaultIcon, breadcrumbs = [], actions = [], cornerAction }) => {
     const { t } = useTranslation();
     const [imgError, setImgError] = useState(false);
+    const [bgImgError, setBgImgError] = useState(false);
 
     return (<div className={classes.band}>
+        <If condition={cornerAction}>
+            <Box className={classes.corner}>{cornerAction}</Box>
+        </If>
+        <Box visibleFrom="sm" className={classes.bgIcon}>
+            <If condition={bgImage && !bgImgError} elseChildren={<Icon name={defaultIcon} height={rem(160)} />}>
+                <img src={bgImage} alt="" onError={() => setBgImgError(true)} className={classes.bgImage} />
+            </If>
+        </Box>
         <If condition={breadcrumbs && breadcrumbs.length > 0}>
             <Breadcrumbs className={classes.crumbs}>
                 {breadcrumbs.map((item, index) => (
@@ -55,10 +64,10 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
             align="flex-end"
             direction="row"
             wrap="wrap"
+            style={{ position: 'relative', zIndex: 1 }}
         >
-            <Box visibleFrom='sm'>
-                <If condition={imageLink && !imgError}
-                    elseChildren={<span className={classes.mono}><Icon name={defaultIcon} height={rem(28)} /></span>}>
+            <If condition={imageLink && !imgError}>
+                <Box visibleFrom='sm'>
                     <Image
                         src={imageLink}
                         h={96}
@@ -68,14 +77,17 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
                         fit="contain"
                         onError={() => setImgError(true)}
                     />
-                </If>
-            </Box>
-            <Stack gap={4}>
-                <Group>
+                </Box>
+            </If>
+            <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
+                <Group gap="sm" wrap="wrap" align="center">
                     <Title order={2}>{title}</Title>
                     {actions}
+                    <If condition={subTitle && inlineSubTitle}>
+                        <Box ms="lg">{subTitle}</Box>
+                    </If>
                 </Group>
-                <If condition={subTitle}>
+                <If condition={subTitle && !inlineSubTitle}>
                     <Title order={4} c="dimmed" fw={400}>{subTitle}</Title>
                 </If>
             </Stack>
@@ -94,15 +106,18 @@ const PageHeader = ({ title, subTitle, details, imageLink, defaultIcon, breadcru
 PageHeader.propTypes = {
     title: PropTypes.node,
     subTitle: PropTypes.node,
+    inlineSubTitle: PropTypes.bool,
     details: PropTypes.node,
     imageLink: PropTypes.string,
+    bgImage: PropTypes.string,
     defaultIcon: PropTypes.string,
     breadcrumbs: PropTypes.arrayOf(PropTypes.shape({
         title: PropTypes.string,
         href: PropTypes.string,
         icon: PropTypes.string,
     })),
-    actions: PropTypes.any
+    actions: PropTypes.any,
+    cornerAction: PropTypes.node,
 }
 
 export default PageHeader;

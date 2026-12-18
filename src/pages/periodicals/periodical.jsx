@@ -2,12 +2,13 @@ import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
 
 // UI Library Imports
-import { Card, Container, Divider, Grid, Group, rem, Skeleton, useMantineTheme } from "@mantine/core";
+import { Box, Container, Divider, Flex, Group, Stack } from "@mantine/core";
 
 // Local Imports
 import { useGetPeriodicalByIdQuery } from '@/store/slices/periodicals.api';
-import { IconNames, IconIssues, Icon } from '@/components/icon'
-import DetailTemplate from '@/components/detail/detailTemplate';
+import { IconNames, IconIssues } from '@/components/icon'
+import PageHeader, { PageHeaderSkeleton } from '@/components/pageHeader';
+import PageContent from '@/components/pageContent';
 import ShareButton from '@/components/detail/shareButton';
 import IssuesList from "@/components/periodicals/issues/issuessList";
 import FrequencyIcon from "@/components/periodicals/frequencyIcon";
@@ -16,12 +17,9 @@ import IconText from "@/components/iconText";
 import Error from '@/components/error';
 import If from '@/components/if'
 //-----------------------------------------
-const PRIMARY_COL_HEIGHT = rem(300);
-//-----------------------------------------
 const PeriodicalPage = () => {
     const { t } = useTranslation();
     const { libraryId, periodicalId, volumeNumber } = useParams();
-    const theme = useMantineTheme();
     const {
         data: periodical,
         error: errorLoadingPeriodical,
@@ -32,27 +30,9 @@ const PeriodicalPage = () => {
         periodicalId
     });
 
-    const SECONDARY_COL_HEIGHT = `calc(${PRIMARY_COL_HEIGHT} / 2 - var(--mantine-spacing-md) / 2)`;
-
-
     if (loadingPeriodical) {
-        return (<Container fluid mt="sm">
-            <Grid
-                mih={50}
-            >
-                <Grid.Col span={{ base: 12, md: 4, lg: 3 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 8, lg: 9 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 4, lg: 3 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 8, lg: 9 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-            </Grid>
+        return (<Container my="md">
+            <PageHeaderSkeleton />
         </Container>);
     }
 
@@ -64,47 +44,45 @@ const PeriodicalPage = () => {
         </Container>)
     }
 
-    return (<DetailTemplate
-        title={periodical.title}
-        subTitle={periodical.description}
-        image={periodical.links?.image}
-        fallbackIcon={<Icon name={IconNames.Periodical} height={rem(160)} style={{ color: theme.colors.dark[1] }} />}
-        breadcrumbs={[
-            { title: t('header.home'), href: `/libraries/${libraryId}`, icon: IconNames.Home },
-            { title: t('header.periodicals'), href: `/libraries/${libraryId}/explore/periodicals`, icon: IconNames.Periodicals },
-        ]}
-        meta={
-            <Group>
-                <FrequencyIcon frequency={periodical.frequency} showLabel c="dimmed" size="sm" height={16} style={{ color: theme.colors.gray[6] }} />
-                <If condition={periodical.issueCount > 0}>
-                    <>
-                        <Divider orientation="vertical" />
-                        <IconText icon={<IconIssues height={16} style={{ color: theme.colors.dark[2] }} />} text={t('periodical.issueCount', { count: periodical.issueCount })} />
-                    </>
-                </If>
-            </Group>
-        }
-        secondaryActions={[<ShareButton key="periodical-share-button" title={periodical.title} />]}
-        tabs={[{
-            value: 'contents',
-            label: t('issues.title'),
-            content: (
-                <Grid type="container" breakpoints={{ xs: '100px', sm: '200px', md: '300px', lg: '400px', xl: '500px' }}>
-                    <Grid.Col span={{ md: 12, lg: 3, xl: 2 }} style={{ minWidth: rem(200) }}>
-                        <PeriodicalSideBar libraryId={libraryId}
-                            periodicalId={periodicalId} />
-                    </Grid.Col>
-                    <Grid.Col span="auto">
-                        <Card withBorder>
-                            <IssuesList libraryId={libraryId}
-                                periodicalId={periodicalId}
-                                volumeNumber={volumeNumber}
-                                frequency={periodical.frequency}
-                                showTitle={true} />
-                        </Card>
-                    </Grid.Col>
-                </Grid>)
-        }]} />);
+    return (<Container fluid>
+        <PageHeader
+            title={periodical.title}
+            defaultIcon={IconNames.Periodical}
+            bgImage={periodical.links?.image}
+            inlineSubTitle
+            subTitle={
+                <Group gap="xs">
+                    <FrequencyIcon frequency={periodical.frequency} showLabel c="dimmed" size="sm" height={16} />
+                    <If condition={periodical.issueCount > 0}>
+                        <>
+                            <Divider orientation="vertical" />
+                            <IconText icon={<IconIssues height={16} style={{ color: 'var(--mantine-color-dark-2)' }} />} text={t('periodical.issueCount', { count: periodical.issueCount })} />
+                        </>
+                    </If>
+                </Group>
+            }
+            details={periodical.description}
+            breadcrumbs={[
+                { title: t('header.home'), href: `/libraries/${libraryId}`, icon: IconNames.Home },
+                { title: t('header.periodicals'), href: `/libraries/${libraryId}/explore/periodicals`, icon: IconNames.Periodicals },
+            ]}
+            cornerAction={<ShareButton title={periodical.title} />} />
+
+        <PageContent>
+            <Flex gap="xl" align="flex-start" px="lg" py="md">
+                <Box visibleFrom="md" w={260} style={{ flexShrink: 0 }}>
+                    <PeriodicalSideBar libraryId={libraryId} periodicalId={periodicalId} />
+                </Box>
+                <Stack gap="xl" style={{ flex: 1, minWidth: 0 }}>
+                    <IssuesList libraryId={libraryId}
+                        periodicalId={periodicalId}
+                        volumeNumber={volumeNumber}
+                        frequency={periodical.frequency}
+                        showTitle={false} />
+                </Stack>
+            </Flex>
+        </PageContent>
+    </Container>);
 };
 
 export default PeriodicalPage;

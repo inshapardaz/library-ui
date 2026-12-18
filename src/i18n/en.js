@@ -12,13 +12,15 @@ const en = {
         poetry: "Poetry",
         books: "Books",
         authors: "Authors",
-        categories: "Categories",
         series: "Series",
         bookShelves: "Book Shelves",
         periodicals: "Periodicals",
     },
     footer: {
         copyrights: "Copyrights Nawishta. All rights reserved.",
+    },
+    settings: {
+        title: "Settings",
     },
     actions: {
         seeMore: "See More...",
@@ -40,6 +42,7 @@ const en = {
         previous: "Previous",
         done: "Done",
         viewAll: "View All",
+        view: "View",
         showMore: "Show more",
         hide: "Hide",
         sortAscending: "Ascending",
@@ -140,6 +143,7 @@ const en = {
         nastaleeq: "Nastaleeq",
         naskh: "Naskh",
         language: "Switch language",
+        languageTitle: "Language",
     },
     literature: {
         read: "Read",
@@ -155,10 +159,16 @@ const en = {
         advancedSearch: "Advanced search",
         search: "Search",
         searchPlaceholder: "Title, author, series…",
+        searchPlaceholderName: "Name…",
+        searchPlaceholderTitle: "Title…",
         categories: "Categories",
         frequency: "Frequency",
         allFrequencies: "View all",
+        allAuthorTypes: "All authors",
+        writerType: "Writers",
+        poetType: "Poets",
         library: "My library",
+        filters: "Filters",
     },
     bookPage: {
         back: "Back to library",
@@ -174,6 +184,7 @@ const en = {
         pages: "Pages {{from}}–{{to}}",
         files: "Files",
         read: "Read",
+        description: "Description",
         bookmarks: "Bookmarks",
         noBookmarks: "No bookmarks yet",
         details: "Details",
@@ -204,7 +215,7 @@ const en = {
         available: "Available libraries",
         signInToOpen: "Sign in to open a library",
         public: "Public",
-        members: "Members",
+        members: "Members Only",
         open: "Open library",
         books: "{{count}} books",
         authors: "{{count}} authors",
@@ -439,6 +450,7 @@ const en = {
         seriesIndex: "Series Index",
         latestBooks: "Latest Additions",
         lastRead: "Recent Reads",
+        continueReading: "Continue Reading",
         favorites: "Favorites",
         noDescription: "No details...",
         series: {
@@ -446,6 +458,7 @@ const en = {
             placeholder: "Select series",
             indexLabel: "Book of {{name}} series",
             seriesAndIndexLabel: "Book {{index}} of {{name}} series",
+            seriesAndIndexDash: "{{index}} — {{name}}",
         },
         chapters: "Chapters",
         chapterCount_zero: "No chapter",
@@ -717,7 +730,7 @@ const en = {
     periodical: {
         issueCount_one: "1 issue",
         issueCount_other: "{{count}} issues",
-        noDescription: "No details...",
+        noOfIssues: "No. of issues",
         frequency: {
             label: "Frequency",
             placeholder: "Select frequency of the periodical",
@@ -759,10 +772,17 @@ const en = {
         empty: {
             title: "No issues",
         },
+        findIssue: {
+            title: "Find issue",
+            action: "Go to issue",
+        },
     },
     issue: {
         readIssue: "Read issue",
         articlesTab: "Articles",
+        empty: {
+            title: "Issue not found",
+        },
         articleCount_zero: "No article",
         articleCount_one: "1 article",
         articleCount_other: "{{count}} articles",
@@ -815,6 +835,8 @@ const en = {
         },
         files: {
             title: "Files",
+            read: "Read",
+            download: "Download",
             empty: {
                 title: "No file found",
             },

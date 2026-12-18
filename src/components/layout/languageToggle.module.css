@@ -1,0 +1,33 @@
+.control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-md);
+  border: rem(1px) solid var(--nw-line);
+  background-color: var(--paper-card);
+  transition: background-color 150ms ease;
+
+  &[data-expanded] {
+    background-color: var(--nw-chrome-bg);
+  }
+
+  @mixin hover {
+    background-color: var(--nw-chrome-bg);
+  }
+}
+
+.label {
+  font-weight: 500;
+  font-size: var(--mantine-font-size-sm);
+}
+
+.icon {
+  transition: transform 150ms ease;
+  transform: rotate(0deg);
+
+  [data-expanded] & {
+    transform: rotate(180deg);
+  }
+}

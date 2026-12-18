@@ -4,18 +4,19 @@ import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 
 // UI Library Imports
-import { Button, Menu, ActionIcon } from "@mantine/core";
+import { Button } from "@mantine/core";
 
 // Local Imports
-import { IconReaderText, IconReaderImage, IconChevronDown } from '@/components/icon';
+import { IconReaderText, IconReaderImage } from '@/components/icon';
 import If from '@/components/if';
+import SplitButton from '@/components/splitButton';
 import BookFormat from '@/models/bookFormat';
 import { accountUrl } from '@/utils/returnUrl';
 //------------------------------------------------------
 
 // The primary action of a book: Read (with a format menu when there are several formats) for
 // signed-in readers, "Sign in to read" for everyone else, since reading needs a login.
-const BookReadButton = ({ libraryId, book, resume = false }) => {
+const BookReadButton = ({ libraryId, book, resume = false, fullWidth = false }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const user = useSelector((state) => state.auth.user);
@@ -26,7 +27,7 @@ const BookReadButton = ({ libraryId, book, resume = false }) => {
 
     if (!user) {
         return (
-            <Button component="a" href={accountUrl('/account/login')} leftSection={<IconReaderText />}>
+            <Button component="a" href={accountUrl('/account/login')} leftSection={<IconReaderText />} fullWidth={fullWidth}>
                 {t('login.signInToRead')}
             </Button>
         );
@@ -52,27 +53,25 @@ const BookReadButton = ({ libraryId, book, resume = false }) => {
         }
     };
 
+    const readLabel = resume ? t('bookPage.resume') : t('book.actions.read.title');
+
     return (<>
         <If condition={readOptions.length === 1}>
-            <Button leftSection={readOptions[0]?.icon} onClick={() => goToOption(readOptions[0])}>{resume ? t('bookPage.resume') : t('book.actions.read.title')}</Button>
+            <Button leftSection={readOptions[0]?.icon} onClick={() => goToOption(readOptions[0])} fullWidth={fullWidth}>
+                {readLabel}
+            </Button>
         </If>
 
         <If condition={readOptions.length > 1}>
-            <Button.Group>
-                <Button leftSection={readOptions[0]?.icon} onClick={() => goToOption(readOptions[0])}>{resume ? t('bookPage.resume') : t('book.actions.read.title')}</Button>
-                <Menu position="bottom-end" withinPortal>
-                    <Menu.Target>
-                        <ActionIcon size={36} variant="filled"><IconChevronDown /></ActionIcon>
-                    </Menu.Target>
-                    <Menu.Dropdown>
-                        {readOptions.map((option) => (
-                            <Menu.Item key={option.key} leftSection={option.icon} onClick={() => goToOption(option)}>
-                                {option.label}
-                            </Menu.Item>
-                        ))}
-                    </Menu.Dropdown>
-                </Menu>
-            </Button.Group>
+            <SplitButton
+                fullWidth={fullWidth}
+                button={<Button leftSection={readOptions[0]?.icon} onClick={() => goToOption(readOptions[0])}>{readLabel}</Button>}
+                options={readOptions.map((option) => ({
+                    key: option.key,
+                    label: option.label,
+                    icon: option.icon,
+                    onClick: () => goToOption(option),
+                }))} />
         </If>
 </>);
 };
@@ -80,6 +79,7 @@ const BookReadButton = ({ libraryId, book, resume = false }) => {
 BookReadButton.propTypes = {
     libraryId: PropTypes.string,
     resume: PropTypes.bool,
+    fullWidth: PropTypes.bool,
     book: PropTypes.shape({
         id: PropTypes.number,
         pageCount: PropTypes.number,

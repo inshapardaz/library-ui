@@ -3,10 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 // Ui Library imports
-import { Button, Chip, Group, ScrollArea, Skeleton } from '@mantine/core';
+import { Badge, Chip, Group, ScrollArea, SimpleGrid, Skeleton, Text, UnstyledButton } from '@mantine/core';
 
 // Local imports
 import { useGetCategoriesQuery } from '@/store/slices/categories.api';
+import { IconCategory } from '@/components/icon';
+import classes from '@/components/layout/appHeader.module.css';
 
 //------------------------------
 
@@ -35,6 +37,24 @@ const CategoryChips = ({ libraryId, type, selected = null, onSelect, to }) => {
         return null;
     }
 
+    // Home's link mode is the same bordered card grid as the header's categories dropdown
+    // (CategoriesMenu), just wider; Explore's filter mode stays a single-row scroll of chips.
+    if (to) {
+        return (
+            <SimpleGrid cols={{ base: 2, xs: 3, sm: 4, md: 6 }} spacing="xs" aria-label={t('explore.categories')}>
+                {items.map((category) => (
+                    <UnstyledButton key={category.id} component={Link} to={to(category)} className={classes.categoryItem}>
+                        <Group gap="xs" wrap="nowrap" style={{ overflow: 'hidden' }}>
+                            <IconCategory height={16} />
+                            <Text size="sm" fw={500} truncate>{category.name}</Text>
+                        </Group>
+                        {field && <Badge size="sm" color="accent" circle className={classes.categoryItemIcon}>{category[field]}</Badge>}
+                    </UnstyledButton>
+                ))}
+            </SimpleGrid>
+        );
+    }
+
     return (
         <ScrollArea type="never" aria-label={t('explore.categories')}>
             <Group gap="xs" wrap="nowrap">
@@ -43,11 +63,7 @@ const CategoryChips = ({ libraryId, type, selected = null, onSelect, to }) => {
                         {t('explore.allCategories')}
                     </Chip>
                 )}
-                {items.map((category) => to ? (
-                    <Button key={category.id} component={Link} to={to(category)} variant="light" radius="xl" size="compact-md">
-                        {category.name}
-                    </Button>
-                ) : (
+                {items.map((category) => (
                     <Chip key={category.id}
                         checked={String(selected) === String(category.id)}
                         onChange={() => onSelect(category.id)}

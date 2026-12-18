@@ -36,13 +36,15 @@ const ur = {
         poetry: "شاعری",
         books: "کتابیں",
         authors: "مصنّفین",
-        categories: "زمرہ جات",
         series: "سلسلہ جات",
         bookShelves: "مجموعۂ کتب",
         periodicals: "جرائد",
     },
     footer: {
         copyrights: "نوشتہ۔ تمام حقوق محفوظ ہیں",
+    },
+    settings: {
+        title: "ترتیبات",
     },
     actions: {
         seeMore: "مزید دیکھیں۔۔۔",
@@ -64,6 +66,7 @@ const ur = {
         previous: "پچھلا",
         done: "مکمل",
         viewAll: "تمام دیکھیں",
+        view: "دیکھیں",
         showMore: "مزید دیکھیں",
         hide: "چھپائیں"
     },
@@ -162,6 +165,7 @@ const ur = {
         nastaleeq: "نستعلیق",
         naskh: "نسخ",
         language: "زبان تبدیل کریں",
+        languageTitle: "زبان",
     },
     literature: {
         read: "پڑھیں",
@@ -177,10 +181,16 @@ const ur = {
         advancedSearch: "تفصیلی تلاش",
         search: "تلاش",
         searchPlaceholder: "عنوان، مصنف، سلسلہ…",
+        searchPlaceholderName: "نام…",
+        searchPlaceholderTitle: "عنوان…",
         categories: "زمرے",
         frequency: "اشاعت کا وقفہ",
         allFrequencies: "سب دیکھیں",
+        allAuthorTypes: "تمام مصنفین",
+        writerType: "نثر نگار",
+        poetType: "شعراء",
         library: "میری لائبریری",
+        filters: "فلٹرز",
     },
     bookPage: {
         back: "لائبریری میں واپس",
@@ -196,6 +206,7 @@ const ur = {
         pages: "صفحات {{from}}–{{to}}",
         files: "فائلیں",
         read: "پڑھیں",
+        description: "تفصیل",
         bookmarks: "بک مارکس",
         noBookmarks: "ابھی کوئی بک مارک نہیں",
         details: "تفصیلات",
@@ -226,7 +237,7 @@ const ur = {
         available: "دستیاب لائبریریاں",
         signInToOpen: "لائبریری کھولنے کے لیے لاگ ان کریں",
         public: "عوامی",
-        members: "ارکان",
+        members: "صرف ارکان",
         open: "لائبریری کھولیں",
         books: "{{count}} کتابیں",
         authors: "{{count}} مصنفین",
@@ -464,6 +475,7 @@ const ur = {
         seriesIndex: "سلسلے میں ترتیب",
         latestBooks: "نئی کتب",
         lastRead: "زیر مطالعہ کتب",
+        continueReading: "مطالعہ جاری رکھیں",
         favorites: "پسندیدہ",
         noDescription: "تفصیل دستیاب نہیں۔۔۔",
         series: {
@@ -471,6 +483,7 @@ const ur = {
             placeholder: "کتاب  کس سلسے سے ہے",
             indexLabel: "{{name}} سلسلے کی کتاب",
             seriesAndIndexLabel: "{{name}} سلسلے کی کتاب {{index}}",
+            seriesAndIndexDash: "{{name}} — {{index}}",
         },
         chapters: "ابواب",
         chapterCount_zero: "باب موجود نہیں",
@@ -744,7 +757,7 @@ const ur = {
     periodical: {
         issueCount_one: "1 شمارہ",
         issueCount_other: "{{count}} شمارے",
-        noDescription: "تفصیل دستیاب نہیں۔۔۔",
+        noOfIssues: "شماروں کی تعداد",
         frequency: {
             label: "اشاعت",
             placeholder: "اشاعت کی تعداد",
@@ -786,10 +799,17 @@ const ur = {
         empty: {
             title: "شمارے دستیاب نہیں ہیں",
         },
+        findIssue: {
+            title: "شمارہ تلاش کریں",
+            action: "شمارے پر جائیں",
+        },
     },
     issue: {
         readIssue: "شمارہ پڑھیں",
         articlesTab: "مضامین",
+        empty: {
+            title: "شمارہ نہیں ملا",
+        },
         articleCount_zero: "مضمون موجود نہیں",
         articleCount_one: "1 مضمون",
         articleCount_other: "{{count}} مضامین",
@@ -843,6 +863,8 @@ const ur = {
         },
         files: {
             title: "دستاویزات",
+            read: "پڑھیں",
+            download: "ڈاؤن لوڈ",
             empty: {
                 title: "دستاویز دستیاب نہیں",
             },

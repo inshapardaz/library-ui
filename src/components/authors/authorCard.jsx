@@ -9,7 +9,7 @@ import { IconBooks, IconWritings, IconAuthor, IconPoetries } from '@/components/
 import IconText from '../iconText';
 //---------------------------------------
 
-const AuthorCard = ({ libraryId, author }) => {
+const AuthorCard = ({ libraryId, author, width }) => {
     const iconStyle = { color: 'var(--mantine-color-dimmed)' };
 
     return (
@@ -18,14 +18,21 @@ const AuthorCard = ({ libraryId, author }) => {
             name={author.name}
             image={author.links?.image}
             icon={<IconAuthor width={44} />}
+            width={width}
             meta={
                 <Group gap="md" mt="xs" wrap="nowrap">
-                    <IconText link={`/libraries/${libraryId}/explore/books?author=${author.id}`}
-                        icon={<IconBooks height={14} style={iconStyle} />} text={author.bookCount} />
-                    <IconText link={`/libraries/${libraryId}/explore/writings?author=${author.id}`}
-                        icon={<IconWritings height={14} style={iconStyle} />} text={author.articleCount} />
-                    <IconText link={`/libraries/${libraryId}/explore/poetry?author=${author.id}`}
-                        icon={<IconPoetries height={14} style={iconStyle} />} text={author.poetryCount} />
+                    {author.bookCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/books?author=${author.id}`}
+                            icon={<IconBooks height={14} style={iconStyle} />} text={author.bookCount} />
+                    )}
+                    {author.articleCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/writings?author=${author.id}`}
+                            icon={<IconWritings height={14} style={iconStyle} />} text={author.articleCount} />
+                    )}
+                    {author.poetryCount > 0 && (
+                        <IconText link={`/libraries/${libraryId}/explore/poetry?author=${author.id}`}
+                            icon={<IconPoetries height={14} style={iconStyle} />} text={author.poetryCount} />
+                    )}
                 </Group>
             } />
     );
@@ -33,6 +40,7 @@ const AuthorCard = ({ libraryId, author }) => {
 
 AuthorCard.propTypes = {
     libraryId: PropTypes.string,
+    width: PropTypes.number,
     author: PropTypes.shape({
         id: PropTypes.number,
         name: PropTypes.string,

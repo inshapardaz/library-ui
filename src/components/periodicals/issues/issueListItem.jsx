@@ -1,58 +1,73 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { Center, Divider, Group, Image, Stack, Text, useMantineTheme } from '@mantine/core';
+import { Button, Divider, Group, Paper, Stack, Text, rem } from '@mantine/core';
 import moment from "moment";
 
 // Local Imports
 import { getDateFormatFromFrequency } from '@/utils';
-import { IconIssue, IconPages, IconIssueArticle, IconVolumeNumber, IconIssueNumber } from '@/components/icon';
+import { IconIssue, IconPages, IconIssueArticle, IconVolumeNumber, IconIssueNumber, IconReaderText } from '@/components/icon';
 import IconText from '@/components/iconText';
 import If from '@/components/if';
+import shared from '@/components/literatureListItem.module.css';
 //-------------------------------------
-const IMAGE_WIDTH = 150;
+const ITEM_HEIGHT = rem(120);
+const COVER_WIDTH = rem(120);
 
 const IssueListItem = ({ libraryId, issue, frequency }) => {
     const { t } = useTranslation();
-    const theme = useMantineTheme();
     const [imgError, setImgError] = useState(false);
 
-    const icon = <Center w={IMAGE_WIDTH}><IconIssue width={IMAGE_WIDTH} style={{ color: theme.colors.dark[1] }} /></Center>;
+    const icon = <IconIssue width={40} />;
+    const link = `/libraries/${libraryId}/periodicals/${issue.periodicalId}/volumes/${issue.volumeNumber}/issues/${issue.issueNumber}`;
     const title = moment(issue.issueDate).format(getDateFormatFromFrequency(frequency));
+    const iconStyle = { color: 'var(--mantine-color-dark-2)' };
 
-    return (<>
-        <Group gap="sm" wrap="nowrap">
-            <If condition={issue.links?.image && !imgError} elseChildren={icon}>
-                <Image w={IMAGE_WIDTH} radius="sm" src={issue?.links?.image} onError={() => setImgError(true)} />
-            </If>
-            <Stack>
-                <Group justify="space-between">
-                    <Text component={Link} to={`/libraries/${libraryId}/periodicals/${issue.periodicalId}/volumes/${issue.volumeNumber}/issues/${issue.issueNumber}`} truncate="end" fw={500}>{title}</Text>
-                </Group>
-                <Group mt="md">
-                    <IconText size="sm" icon={<IconVolumeNumber style={{ color: theme.colors.dark[2] }} />}
-                        text={t('issue.volumeNumber.title', { volumeNumber: issue.volumeNumber })}
-                        link={`/libraries/${libraryId}/periodicals/${issue.periodicalId}/volumes/${issue.volumeNumber}`} />
-                    <Divider orientation="vertical" />
-                    <IconText size="sm" icon={<IconIssueNumber style={{ color: theme.colors.dark[2] }} />}
-                        text={t('issue.issueNumber.title', { issueNumber: issue.issueNumber })} />
-                </Group>
-                <Group mt="md">
-                    <If condition={issue.pageCount != null}>
-                        <IconText size="sm" icon={<IconPages style={{ color: theme.colors.dark[2] }} />} text={t('issue.pageCount', { count: issue.pageCount })} />
+    const metaSegments = [
+        <IconText key="volume" size="sm" icon={<IconVolumeNumber height={16} style={iconStyle} />}
+            text={t('issue.volumeNumber.title', { volumeNumber: issue.volumeNumber })}
+            link={`/libraries/${libraryId}/periodicals/${issue.periodicalId}/volumes/${issue.volumeNumber}`} />,
+        <IconText key="issue" size="sm" icon={<IconIssueNumber height={16} style={iconStyle} />}
+            text={t('issue.issueNumber.title', { issueNumber: issue.issueNumber })} />,
+        issue.pageCount > 0 && (
+            <IconText key="pages" size="sm" icon={<IconPages height={16} style={iconStyle} />} text={t('issue.pageCount', { count: issue.pageCount })} />
+        ),
+        issue.articleCount > 0 && (
+            <IconText key="articles" size="sm" icon={<IconIssueArticle height={16} style={iconStyle} />} text={t('issue.articleCount', { count: issue.articleCount })} />
+        ),
+    ].filter(Boolean);
+
+    return (
+        <Paper withBorder radius="md" className={shared.item} style={{ height: ITEM_HEIGHT }}>
+            <Group gap="md" wrap="nowrap" align="stretch" className={shared.row}>
+                <div className={shared.cover} style={{ width: COVER_WIDTH }}>
+                    <If condition={issue.links?.image && !imgError} elseChildren={<div className={shared.coverFallback}>{icon}</div>}>
+                        <img src={issue?.links?.image} alt="" loading="lazy" onError={() => setImgError(true)} className={shared.coverImage} />
                     </If>
-                    <If condition={issue.articleCount != null}>
-                        <Divider orientation="vertical" />
-                        <IconText size="sm" icon={<IconIssueArticle style={{ color: theme.colors.dark[2] }} />} text={t('issue.articleCount', { count: issue.articleCount })} />
-                    </If>
-                </Group>
-            </Stack>
-        </Group>
-        <Divider />
-    </>
+                </div>
+                <Stack gap={6} py="md" style={{ flex: 1, minWidth: 0 }}>
+                    <Text component={Link} to={link} truncate="end" fw={700} size="lg">{title}</Text>
+                    <Stack gap={6} mt="auto">
+                        <Group gap="sm" wrap="wrap">
+                            {metaSegments.map((segment, index) => (
+                                <Fragment key={index}>
+                                    {index > 0 && <Divider orientation="vertical" />}
+                                    {segment}
+                                </Fragment>
+                            ))}
+                        </Group>
+                    </Stack>
+                </Stack>
+                <Button component={Link} to={link} variant="light" size="compact-md" visibleFrom="xs" ms="md" me="xl"
+                    style={{ alignSelf: 'center' }}
+                    leftSection={<IconReaderText height={16} />}>
+                    {t('actions.view')}
+                </Button>
+            </Group>
+        </Paper>
     )
 }
 

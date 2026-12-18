@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Badge, Box, Button, Card, Group, Text } from '@mantine/core';
 
 // Local Imports
-import { IconLibrary } from '@/components/icon';
+import { IconLibrary, IconLanguage } from '@/components/icon';
 //-------------------------------------
 
 // A library as a card: icon, name and language, public or members-only, a short description,
@@ -28,12 +28,16 @@ const LibraryCard = ({ library }) => {
                     </Box>
                     <Box style={{ minWidth: 0 }}>
                         <Text fw={600} fz="lg" lineClamp={2}>{library.name}</Text>
-                        {library.language && <Text size="sm" c="dimmed">{t(`languages.${library.language}`)}</Text>}
+                        {library.language && (
+                            <Group gap={4} wrap="nowrap">
+                                <IconLanguage height={14} style={{ color: 'var(--mantine-color-dark-2)' }} />
+                                <Text size="sm" c="dimmed">{t(`languages.${library.language}`)}</Text>
+                            </Group>
+                        )}
                     </Box>
                 </Group>
-                <Badge variant={library.isPublic ? 'light' : 'filled'} color={library.isPublic ? 'accent' : 'gray.1'}
-                    c={library.isPublic ? undefined : 'gray.7'} style={{ flexShrink: 0 }}>
-                    {library.isPublic ? t('landing.public') : t('landing.members')}
+                <Badge variant={library.public ? 'light' : 'filled'} color={library.public ? 'accent' : 'gray'} style={{ flexShrink: 0 }}>
+                    {library.public ? t('landing.public') : t('landing.members')}
                 </Badge>
             </Group>
             <Text size="sm" mb="sm" lineClamp={2} style={{ flex: 1 }}>{library.description}</Text>
@@ -57,7 +61,7 @@ LibraryCard.propTypes = {
         name: PropTypes.string,
         description: PropTypes.string,
         language: PropTypes.string,
-        isPublic: PropTypes.bool,
+        public: PropTypes.bool,
         bookCount: PropTypes.number,
         authorCount: PropTypes.number,
         seriesCount: PropTypes.number,

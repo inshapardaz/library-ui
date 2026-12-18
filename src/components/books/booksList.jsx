@@ -121,8 +121,9 @@ const BooksList = ({
                 }))} />
             </>
         }
-        cols={{ base: 1, xs: 2, sm: 2, md: 3, lg: 3, xl: 4 }}
-
+        cols={{ base: 1, xs: 2, sm: 2, md: 3, lg: 4, xl: 5 }}
+        spacing={{ base: 8, sm: 'md' }}
+        verticalSpacing={{ base: 'sm', sm: 'lg' }}
     />;
 }
 

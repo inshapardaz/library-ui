@@ -1,12 +1,15 @@
 import PropTypes from 'prop-types';
+import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { ActionIcon, Avatar, Button, Menu } from '@mantine/core';
+import { Avatar, Group, Menu, UnstyledButton } from '@mantine/core';
 
 // Local Imports
+import { IconChevronDown } from '@/components/icon';
 import { languages, selectedLanguage, setLocale } from '@/store/slices/uiSlice';
+import classes from './languageToggle.module.css';
 //----------------------------------------------
 
 const LanguageAvatar = ({ language, color = 'grey' }) => (
@@ -18,13 +21,15 @@ LanguageAvatar.propTypes = {
     color: PropTypes.string,
 };
 
-// Shows the current language as a small avatar in a bordered square, matching main-site's
-// language switch; opens a menu to pick any language (a button row on narrow screens instead,
-// since a menu needs more room to hit than a footer control gets there).
+// Dropdown control for picking the UI language - same shape as ui.mantine.dev's "Language
+// picker" (https://ui.mantine.dev/component/language-picker/): a bordered button showing the
+// current choice that opens a menu of the rest, adapted to this app's languages (key/name, no
+// flag images) and the theme's own border/background colours instead of Mantine's hardcoded ones.
 const LanguageToggle = () => {
     const dispatch = useDispatch();
     const lang = useSelector(selectedLanguage);
     const { i18n, t } = useTranslation();
+    const [opened, setOpened] = useState(false);
 
     const onLanguageSelected = (val) => {
         i18n.changeLanguage(val);
@@ -32,39 +37,29 @@ const LanguageToggle = () => {
     };
 
     return (
-        <>
-            <Button.Group hiddenFrom="sm">
-                {Object.values(languages).map((item) => (
-                    <Button
-                        key={item.key}
-                        variant="transparent"
-                        disabled={item?.key === lang?.key}
-                        onClick={() => onLanguageSelected(item.key)}
-                    >
-                        {item.key}
-                    </Button>
-                ))}
-            </Button.Group>
-            <Menu shadow="md" width={200} visibleFrom="sm">
-                <Menu.Target>
-                    <ActionIcon variant="default" size="lg" radius="md" aria-label={t('appearance.language')}>
+        <Menu onOpen={() => setOpened(true)} onClose={() => setOpened(false)} radius="md" width="target" withinPortal>
+            <Menu.Target>
+                <UnstyledButton className={classes.control} data-expanded={opened || undefined} aria-label={t('appearance.language')}>
+                    <Group gap="xs" wrap="nowrap">
                         <LanguageAvatar language={lang} />
-                    </ActionIcon>
-                </Menu.Target>
+                        <span className={classes.label}>{lang?.name}</span>
+                    </Group>
+                    <IconChevronDown height={16} className={classes.icon} />
+                </UnstyledButton>
+            </Menu.Target>
 
-                <Menu.Dropdown>
-                    {Object.values(languages).map((item) => (
-                        <Menu.Item
-                            key={item.key}
-                            onClick={() => onLanguageSelected(item.key)}
-                            leftSection={<LanguageAvatar language={item} />}
-                        >
-                            {item.name}
-                        </Menu.Item>
-                    ))}
-                </Menu.Dropdown>
-            </Menu>
-        </>
+            <Menu.Dropdown>
+                {Object.values(languages).map((item) => (
+                    <Menu.Item
+                        key={item.key}
+                        onClick={() => onLanguageSelected(item.key)}
+                        leftSection={<LanguageAvatar language={item} />}
+                    >
+                        {item.name}
+                    </Menu.Item>
+                ))}
+            </Menu.Dropdown>
+        </Menu>
     );
 };
 

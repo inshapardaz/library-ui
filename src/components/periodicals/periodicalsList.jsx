@@ -8,6 +8,9 @@ import PeriodicalCard from './periodicalCard';
 import PeriodicalListItem from './periodicalListItem';
 import DataView from '@/components/dataView';
 import { updateLinkToPeriodicalsPage } from '@/utils';
+import SortMenu from '@/components/sortMenu';
+import SortDirectionToggle from '@/components/sortDirectionToggle';
+import { IconTitle, IconPages } from '@/components/icon';
 //------------------------------
 
 const PeriodicalsList = ({
@@ -45,6 +48,16 @@ const PeriodicalsList = ({
         skip: searchMode && (query == null || query === ''),
     });
 
+    let periodicalSortOptions = [{
+        label: t('periodical.title.label'),
+        value: 'title',
+        icon: <IconTitle />
+    }, {
+        label: t('periodical.noOfIssues'),
+        value: 'issueCount',
+        icon: <IconPages />
+    }];
+
     return <DataView
         title={showTitle ? t('periodicals.title') : null}
         emptyText={t('periodicals.empty.title')}
@@ -54,6 +67,7 @@ const PeriodicalsList = ({
         errorTitle={t('periodicals.error.loading.title')}
         errorDetail={t('periodicals.error.loading.detail')}
         showViewToggle={true}
+        defaultView="list"
         viewToggleKey='periodicals-list-view'
         cardRender={periodical => (<PeriodicalCard libraryId={libraryId} key={periodical.id} periodical={periodical} />)}
         listItemRender={periodical => (<PeriodicalListItem libraryId={libraryId} key={periodical.id} periodical={periodical} />)}
@@ -68,7 +82,19 @@ const PeriodicalsList = ({
             pageNumber: 1,
             query: search,
         }))}
-        cols={{ base: 1, xs: 2, sm: 3, md: 4, lg: 4, xl: 6 }}
+        extraFilters={
+            <>
+                <SortMenu options={periodicalSortOptions} value={sortBy} onChange={value => navigate(updateLinkToPeriodicalsPage(location, {
+                    pageNumber: 1,
+                    sortBy: value,
+                }))} />
+                <SortDirectionToggle value={sortDirection} onChange={dir => navigate(updateLinkToPeriodicalsPage(location, {
+                    pageNumber: 1,
+                    sortDirection: dir,
+                }))} />
+            </>
+        }
+        cols={{ base: 1, xs: 2, sm: 2, md: 3, lg: 3, xl: 4 }}
     />;
 }
 

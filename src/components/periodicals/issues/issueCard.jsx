@@ -33,7 +33,7 @@ const IssueCard = ({ libraryId, issue, frequency }) => {
                     )}
             </Link>
             <Text component={Link} to={href} fw={600} size="sm" mt="xs" display="block" c="inherit" td="none">{date}</Text>
-            {issue.pageCount != null && <Text size="xs" c="dimmed">{t('issue.pageCount', { count: issue.pageCount })}</Text>}
+            {issue.pageCount > 0 && <Text size="xs" c="dimmed">{t('issue.pageCount', { count: issue.pageCount })}</Text>}
         </Box>
     );
 };

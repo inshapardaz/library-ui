@@ -1,33 +1,25 @@
-// Ui Library Imports
 import { useTranslation } from 'react-i18next';
-import { Anchor, Container, Group } from '@mantine/core';
+
+// Ui Library Imports
+import { Group, Text } from '@mantine/core';
 
 // Local Imports
 import Logo from '../logo';
-import AppearanceMenu from './appearanceMenu';
-import LanguageToggle from './languageToggle';
-
 import classes from './appFooter.module.css';
 //----------------------------------------------
 
+// A minimal sign-off bar - logo mark and copyright only. Language/theme preferences live in the
+// header's settings drawer now, so the footer no longer needs to host those controls.
 const AppFooter = () => {
-  const { t } = useTranslation();
-  return (
-    <div className={classes.footer}>
-      <Container className={classes.inner}>
-        <Logo showName={true} />
-        <Group gap="md" visibleFrom="sm">
-          <Anchor size="sm" href="https://dictionary.nawishta.co.uk">{t('header.dictionaries')}</Anchor>
-          <Anchor size="sm" href="https://fonts.nawishta.co.uk">{t('header.fonts')}</Anchor>
-          <Anchor size="sm" href="https://tools.nawishta.co.uk">{t('header.tools')}</Anchor>
-        </Group>
-        <Group gap="sm" className={classes.appearance}>
-          <LanguageToggle />
-          <AppearanceMenu />
-        </Group>
-      </Container>
-    </div>
-  );
+    const { t } = useTranslation();
+    return (
+        <div className={classes.footer}>
+            <Group justify="center" gap="xs" className={classes.inner}>
+                <Logo />
+                <Text size="xs">{t('footer.copyrights')}</Text>
+            </Group>
+        </div>
+    );
 }
 
 

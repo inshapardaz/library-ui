@@ -1,0 +1,10 @@
+.progress {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  bottom: 0;
+
+  :global(.mantine-Progress-root) {
+    background-color: rgba(0, 0, 0, 0.35);
+  }
+}

@@ -14,7 +14,7 @@ import classes from './shelfSection.module.css';
 
 // A titled carousel for the Home page. Renders nothing when there is nothing to show, so empty
 // sections (a library without poetry, say) do not leave gaps.
-const CarouselSection = ({ title, viewAllTo, result, render }) => {
+const CarouselSection = ({ title, viewAllTo, result, render, slideSize, divider = true }) => {
     const { t } = useTranslation();
     const items = result.data?.data ?? [];
 
@@ -33,7 +33,7 @@ const CarouselSection = ({ title, viewAllTo, result, render }) => {
     } else {
         content = (
             <Carousel
-                slideSize={{ base: '46%', sm: '50%', md: '33.333333%', lg: '20%' }}
+                slideSize={slideSize ?? { base: '46%', sm: '50%', md: '33.333333%', lg: '20%' }}
                 slideGap="md"
                 loop
                 align="start">
@@ -46,22 +46,26 @@ const CarouselSection = ({ title, viewAllTo, result, render }) => {
     return (
         <Box>
             <Stack>
-                <Group justify="space-between">
-                    <Title order={3}>{title}</Title>
-                    {viewAllTo && <Anchor className={classes.viewAll} component={Link} underline="hover" to={viewAllTo}>{t('actions.viewAll')}</Anchor>}
-                </Group>
+                {(title || viewAllTo) && (
+                    <Group justify="space-between">
+                        {title && <Title order={3}>{title}</Title>}
+                        {viewAllTo && <Anchor className={classes.viewAll} component={Link} underline="hover" to={viewAllTo}>{t('actions.viewAll')}</Anchor>}
+                    </Group>
+                )}
                 {content}
-                <Divider my="md" />
+                {divider && <Divider my="md" />}
             </Stack>
         </Box>
     );
 };
 
 CarouselSection.propTypes = {
-    title: PropTypes.string.isRequired,
+    title: PropTypes.string,
     viewAllTo: PropTypes.string,
     result: PropTypes.object.isRequired,
     render: PropTypes.func.isRequired,
+    slideSize: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+    divider: PropTypes.bool,
 };
 
 export default CarouselSection;

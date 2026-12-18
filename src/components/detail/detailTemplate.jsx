@@ -49,7 +49,7 @@ const DetailTemplate = ({
     };
 
     return (
-        <Container size="lg" mt="md">
+        <Container size="xl" mt="md">
             <Breadcrumbs mb="md">
                 {breadcrumbs.map((crumb) => (
                     <Anchor key={crumb.href} component={Link} to={crumb.href} size="sm">

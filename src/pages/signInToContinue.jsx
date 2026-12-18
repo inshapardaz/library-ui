@@ -1,10 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-// 3rd party library
-import { Title, Text, Button, Container, Group } from '@mantine/core';
-
 // Local imports
-import classes from './error403.module.css';
+import { IconNames } from '@/components/icon';
+import ErrorPage from '@/components/errorPage';
 import { accountUrl } from '@/utils/returnUrl';
 //--------------------------------
 
@@ -14,17 +12,12 @@ import { accountUrl } from '@/utils/returnUrl';
 const SignInToContinuePage = () => {
     const { t } = useTranslation();
     return (
-        <Container className={classes.root}>
-            <Title className={classes.title}>{t('login.signInToContinue.title')}</Title>
-            <Text c="dimmed" size="lg" ta="center" className={classes.description}>
-                {t('login.signInToContinue.description')}
-            </Text>
-            <Group justify="center">
-                <Button size="md" component="a" href={accountUrl('/account/login')}>
-                    {t('login.signInToContinue.action')}
-                </Button>
-            </Group>
-        </Container>
+        <ErrorPage
+            icon={IconNames.Private}
+            title={t('login.signInToContinue.title')}
+            description={t('login.signInToContinue.description')}
+            actionLabel={t('login.signInToContinue.action')}
+            actionHref={accountUrl('/account/login')} />
     );
 };
 
