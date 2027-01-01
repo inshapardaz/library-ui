@@ -204,6 +204,7 @@ const ur = {
         readAsEpub: "ای پب میں پڑھیں",
         goToPage: "صفحہ {{page}} پر جائیں",
         pages: "صفحات {{from}}–{{to}}",
+        pageLabel: "صفحہ {{sequenceNumber}}",
         files: "فائلیں",
         read: "پڑھیں",
         description: "تفصیل",
@@ -509,8 +510,9 @@ const ur = {
                 title: "مطالعہ کیجئے",
                 asEpub: "ای پب میں پڑھیں",
                 asPdf: "پی ڈی ایف میں پڑھیں",
-                asMarkdown: "متن میں پڑھیں",
-                asPages: "اسکین شدہ صفحات پڑھیں"
+                asPages: "اسکین شدہ صفحات پڑھیں",
+                asMarkdown: "مارک ڈاؤن میں پڑھیں",
+                asText: "متن میں پڑھیں"
             },
             download: {
                 title: "ڈائنلوڈ کیجئے"
@@ -806,9 +808,21 @@ const ur = {
     },
     issue: {
         readIssue: "شمارہ پڑھیں",
+        actions: {
+            read: {
+                articles: "مضامین پڑھیں",
+                pages: "اسکین شدہ صفحات پڑھیں",
+            },
+        },
         articlesTab: "مضامین",
         empty: {
             title: "شمارہ نہیں ملا",
+        },
+        error: {
+            loading: {
+                title: "شمارہ حاصل نہیں ہو سکا",
+                detail: "شمارے کے حصول میں غیر متوقع مسئلہ پیدا ہوا۔ برائے مہربانی دوبارہ کوشش کریں۔"
+            }
         },
         articleCount_zero: "مضمون موجود نہیں",
         articleCount_one: "1 مضمون",

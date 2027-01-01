@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
 // Ui Library imports
-import { Anchor, CloseButton, Group, Paper, Skeleton, Stack, Text, TextInput } from '@mantine/core';
+import { CloseButton, Group, Paper, Skeleton, Stack, Text, TextInput } from '@mantine/core';
 
 // Local imports
 import { useGetCategoriesQuery } from '@/store/slices/categories.api';
@@ -12,6 +11,8 @@ import PeriodicalFrequency from '@/models/periodicalFrequency';
 import {
     IconAuthors,
     IconBooks,
+    IconCategories,
+    IconCategory,
     IconFavorite,
     IconPoetries,
     IconSearch,
@@ -128,15 +129,21 @@ const ExploreSidebar = ({
                         </Stack>
 
                         {type === 'books' && (
-                            <Anchor component={Link} to={`${base}/search/advanced`} size="sm" fw={600}>
-                                <Group gap={6} wrap="nowrap"><IconSliders height={16} />{t('exploreSidebar.advancedSearch')}</Group>
-                            </Anchor>
+                            <SidebarLink icon={<IconSliders height={18} />} label={t('exploreSidebar.advancedSearch')}
+                                to={`${base}/search/advanced`} />
+                        )}
+
+                        {type === 'books' && (
+                            <Group gap={6} wrap="nowrap">
+                                <IconCategories height={16} />
+                                <Text fw={600} size="sm">{t('exploreSidebar.categories')}</Text>
+                            </Group>
                         )}
 
                         {isFetching && <Skeleton height={28} radius="xl" />}
                         <Stack gap={2}>
                             {items.map((c) => (
-                                <SidebarLink key={c.id} label={c.name} count={c[field]}
+                                <SidebarLink key={c.id} icon={<IconCategory height={18} />} label={c.name} count={c[field]}
                                     active={String(category) === String(c.id)}
                                     onClick={() => onCategory(String(category) === String(c.id) ? null : c.id)} />
                             ))}

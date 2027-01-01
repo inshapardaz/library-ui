@@ -184,6 +184,13 @@
     --mantine-color-dimmed: var(--ink-soft);
     --mantine-color-default: var(--paper-card);
     --mantine-color-default-border: var(--nw-line);
+    /* Mantine's own disabled background/colour (used by ActionIcon, Button, Input, ...) is
+       hardcoded to its own gray scale, keyed off light/dark scheme only - same class of issue as
+       Tabs/Divider/Input above, and why e.g. the search box's icon button still looked flat grey
+       even after the input border/background were themed. Point it at the theme's own muted ink
+       instead, matching --mantine-color-dimmed just above. */
+    --mantine-color-disabled: var(--paper-deep);
+    --mantine-color-disabled-color: var(--ink-soft);
 }
 
 body {

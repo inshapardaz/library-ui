@@ -1,0 +1,7 @@
+/* Widens the shared literatureListItem cover (literatureListItem.module.css's .cover, rem(160px))
+   for libraries specifically - a library's image reads more like a banner/logo than a book's
+   portrait cover, so it needs more width to not look cropped/squeezed. */
+
+.cover {
+  width: rem(260px) !important;
+}

@@ -15,7 +15,6 @@ const Error500Page = lazy(() => import("./error500"));
 const LibrariesPage = lazy(() => import("./libraries"));
 const LibraryPage = lazy(() => import("./libraries/library"));
 const BookPage = lazy(() => import("./books/book"));
-const BookReaderPage = lazy(() => import("./books/reader"));
 const EBookReaderPage = lazy(() => import("./books/bookReader"));
 const AuthorPage = lazy(() => import("./authors/authorPage"));
 const SeriesPage = lazy(() => import("./series/seriesPage"));
@@ -23,6 +22,7 @@ const WritingPage = lazy(() => import("./writings/writing"));
 const PoetryPage = lazy(() => import("./poetry/poetryPage"));
 const PeriodicalPage = lazy(() => import("./periodicals/periodical"));
 const IssuePage = lazy(() => import("./periodicals/issue"));
+const IssueEBookReaderPage = lazy(() => import("./periodicals/issue/ebookReader"));
 const IssueArticlePage = lazy(() => import("./periodicals/issue/article"));
 const BookShelvePage = lazy(() => import("./bookShelves/bookShelvePage"));
 
@@ -39,7 +39,6 @@ const Pages = {
     LibrariesPage,
     LibraryPage,
     BookPage,
-    BookReaderPage,
     EBookReaderPage,
     AuthorPage,
     SeriesPage,
@@ -47,6 +46,7 @@ const Pages = {
     PoetryPage,
     PeriodicalPage,
     IssuePage,
+    IssueEBookReaderPage,
     IssueArticlePage,
     BookShelvePage,
     SearchPage,

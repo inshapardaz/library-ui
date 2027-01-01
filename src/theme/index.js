@@ -1,4 +1,4 @@
-import { Badge, Card, Chip, Divider, Menu, Pagination, Paper, Popover, SegmentedControl, Skeleton, Tabs, createTheme } from '@mantine/core';
+import { Badge, Card, Chip, Divider, Input, Menu, Pagination, Paper, Popover, SegmentedControl, Skeleton, Tabs, createTheme } from '@mantine/core';
 import { makeAccentPalette, THEME_ACCENT, DEFAULT_ACCENT } from './accent';
 
 // The app offers five looks, picked in the appearance menu and kept in a cookie shared with the
@@ -93,6 +93,20 @@ export const createAppTheme = (variant = DEFAULT_THEME) => createTheme({
         Menu: Menu.extend({ styles: { dropdown: { backgroundColor: 'var(--paper-card)', borderColor: 'var(--nw-line)' } } }),
         Popover: Popover.extend({ styles: { dropdown: { backgroundColor: 'var(--paper-card)', borderColor: 'var(--nw-line)' } } }),
         Divider: Divider.extend({ styles: { root: { borderColor: 'var(--nw-line)' } } }),
+        // Every text-style input (TextInput, Select, NumberInput, Textarea, ... - they all build
+        // on this base) hardcodes its border/background to Mantine's own gray scale, keyed off
+        // light/dark colour scheme only - same issue as Tabs/Divider/SegmentedControl above, and
+        // the reason e.g. the libraries list's search box looked plain grey instead of matching
+        // the surrounding theme (sunny/solarised/dark all force a scheme whose gray doesn't match
+        // their own paper/surface colours).
+        Input: Input.extend({
+            styles: {
+                wrapper: {
+                    '--input-bd': 'var(--nw-line)',
+                    '--input-bg': 'var(--paper-card)',
+                },
+            },
+        }),
         Skeleton: Skeleton.extend({ styles: { root: { '--skeleton-color': 'var(--paper-deep)' } } }),
     },
 });

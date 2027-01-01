@@ -13,6 +13,7 @@ import IconText from '@/components/iconText';
 import PageHeader, { PageHeaderSkeleton } from '@/components/pageHeader';
 import PageContent from '@/components/pageContent';
 import ShareButton from "@/components/detail/shareButton";
+import IssueReadButton from "@/components/periodicals/issues/issueReadButton";
 import IssueArticlesList from "@/components/periodicals/issues/articles/issueArticlesList";
 import IssueFiles from "@/components/periodicals/issues/issueFiles";
 import Error from '@/components/error';
@@ -87,14 +88,19 @@ const IssuePage = () => {
                 { title: t('header.periodicals'), href: `/libraries/${libraryId}/explore/periodicals`, icon: IconNames.Periodicals },
                 { title: periodical?.title, href: `/libraries/${libraryId}/periodicals/${periodicalId}`, icon: IconNames.Periodical },
             ]}
-            cornerAction={<ShareButton title={`${periodical?.title ?? ''} - ${title}`} />} />
+            cornerAction={
+                <Group gap="xs" wrap="nowrap">
+                    <IssueReadButton libraryId={libraryId} periodicalId={periodicalId} issue={issue} />
+                    <ShareButton title={`${periodical?.title ?? ''} - ${title}`} />
+                </Group>
+            } />
 
         <PageContent>
             <Flex gap="xl" align="flex-start" px="lg" py="md">
                 <Box visibleFrom="md" w={280} style={{ flexShrink: 0 }}>
                     <Stack gap="xl">
                         <Img src={issue.links?.image} radius="md" alt={title} />
-                        <IssueFiles issue={issue} />
+                        <IssueFiles libraryId={libraryId} periodicalId={periodicalId} issue={issue} />
                     </Stack>
                 </Box>
                 <Stack gap="xl" style={{ flex: 1, minWidth: 0 }}>
@@ -102,7 +108,8 @@ const IssuePage = () => {
                         libraryId={libraryId}
                         periodicalId={periodicalId}
                         volumeNumber={volumeNumber}
-                        issueNumber={issueNumber} />
+                        issueNumber={issueNumber}
+                        issue={issue} />
                 </Stack>
             </Flex>
         </PageContent>

@@ -15,7 +15,8 @@ const IssueArticlesList = ({
     libraryId,
     periodicalId = null,
     volumeNumber = null,
-    issueNumber = null
+    issueNumber = null,
+    issue = null
 }) => {
     const { t } = useTranslation();
 
@@ -63,6 +64,7 @@ const IssueArticlesList = ({
                     periodicalId={periodicalId}
                     volumeNumber={volumeNumber}
                     issueNumber={issueNumber}
+                    issue={issue}
                     article={article} />
             ))}
         </Stack>
@@ -74,6 +76,7 @@ IssueArticlesList.propTypes = {
     periodicalId: PropTypes.string,
     volumeNumber: PropTypes.string,
     issueNumber: PropTypes.string,
+    issue: PropTypes.object,
 }
 
 export default IssueArticlesList;

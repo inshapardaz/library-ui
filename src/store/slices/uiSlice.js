@@ -66,11 +66,6 @@ export const uiSlice = createSlice({
         theme: initialTheme,
         urduFont: URDU_FONTS.includes(storedUrduFont) ? storedUrduFont : 'nastaleeq',
         locale: detectedLanguage,
-        readerFont: Cookies.get('reader-font') ?? 'AdobeArabic',
-        readerFontSize: parseInt(Cookies.get('reader-font-size'), 10) ?? 16,
-        readerTheme: Cookies.get('reader-theme') ?? 'White',
-        readerView: Cookies.get('reader-view') ?? 'scroll',
-        readerLineHeight: Cookies.get('reader-line-height') ?? '1.5',
     },
     reducers: {
         setLocale: (state, action) => {
@@ -94,27 +89,6 @@ export const uiSlice = createSlice({
             state.urduFont = action.payload;
             writeSetting('urduFont', action.payload);
         },
-        setReaderFont: (state, action) => {
-            state.readerFont = action.payload;
-            Cookies.set('reader-font', action.payload)
-        },
-        setReaderFontSize: (state, action) => {
-            state.readerFontSize = action.payload;
-            Cookies.set('reader-font-size', action.payload)
-        },
-        setReaderTheme: (state, action) => {
-            state.readerTheme = action.payload;
-            Cookies.set('reader-theme', action.payload)
-        },
-        setReaderView: (state, action) => {
-            state.readerView = action.payload;
-            Cookies.set('reader-view', action.payload)
-        },
-        setReaderLineHeight: (state, action) => {
-            state.readerLineHeight = action.payload;
-            Cookies.set('reader-line-height', action.payload)
-        },
-
     },
 });
 
@@ -122,11 +96,6 @@ export const {
     setLocale,
     setUrduFont,
     setTheme,
-    setReaderFont,
-    setReaderFontSize,
-    setReaderTheme,
-    setReaderView,
-    setReaderLineHeight
 } = uiSlice.actions;
 export const selectedLanguage = (state) => languages[state.ui.locale];
 export const selectedTheme = (state) => state.ui.theme;

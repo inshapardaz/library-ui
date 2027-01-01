@@ -182,6 +182,7 @@ const en = {
         readAsEpub: "Read as EPUB",
         goToPage: "Go to page {{page}}",
         pages: "Pages {{from}}–{{to}}",
+        pageLabel: "Page {{sequenceNumber}}",
         files: "Files",
         read: "Read",
         description: "Description",
@@ -484,8 +485,9 @@ const en = {
                 title: "Read book",
                 asEpub: "Read as EPUB",
                 asPdf: "Read as PDF",
-                asMarkdown: "Read as text",
-                asPages: "Read scanned pages"
+                asPages: "Read scanned pages",
+                asMarkdown: "Read as Markdown",
+                asText: "Read as text"
             },
             download: {
                 title: "Download book"
@@ -779,9 +781,21 @@ const en = {
     },
     issue: {
         readIssue: "Read issue",
+        actions: {
+            read: {
+                articles: "Read articles",
+                pages: "Read scanned pages",
+            },
+        },
         articlesTab: "Articles",
         empty: {
             title: "Issue not found",
+        },
+        error: {
+            loading: {
+                title: "Error loading issue",
+                detail: "Unexpected error occured loading issue. Please retry again."
+            }
         },
         articleCount_zero: "No article",
         articleCount_one: "1 article",

@@ -7,12 +7,14 @@ import { Container, rem, Skeleton, Stack } from "@mantine/core";
 import { Reader } from "@inshapardaz/qari/components/Reader";
 
 // Local imports
+import { languages } from "@/i18n";
 import { useGetBookQuery, useGetBookChaptersQuery } from "@/store/slices/books.api";
 import useBookReaderSource from "@/components/reader/useBookReaderSource";
 import useReaderSettings from "@/components/reader/useReaderSettings";
 import createBookmarkStoreAdapter from "@/components/reader/adapters/bookmarkStoreAdapter";
 import createNoteStoreAdapter from "@/components/reader/adapters/noteStoreAdapter";
 import createProgressStoreAdapter from "@/components/reader/adapters/progressStoreAdapter";
+import { positionToChapterId } from "@/utils/epubBuilder";
 import Error from "@/components/error";
 import { error as showError } from "@/utils/notifications";
 //------------------------------------------------------
@@ -23,6 +25,8 @@ const EBookReaderPage = () => {
     const { libraryId, bookId: routeBookId } = useParams();
     const [searchParams] = useSearchParams();
     const format = searchParams.get("format");
+    const requestedChapterNumber = searchParams.get("chapter");
+    const requestedChapterId = searchParams.get("chapterId");
 
     const {
         data: book,
@@ -32,7 +36,12 @@ const EBookReaderPage = () => {
     } = useGetBookQuery({ libraryId, bookId: routeBookId });
 
     const language = useMemo(() => book?.language ?? "ur", [book]);
-    const hasGotPages = useMemo(() => book && book.pageCount > 0 && book.links.pages, [book]);
+
+    // Epub/pdf/markdown/pages content all carry no reliable direction metadata of their own
+    // (and qari's own content-sniffing auto-detection can get it wrong, e.g. for scanned page
+    // images or short chapters) - take direction from the book's own language instead, for
+    // every format.
+    const direction = languages[book?.language]?.dir ?? "auto";
 
     const {
         data: chaptersResult,
@@ -43,13 +52,28 @@ const EBookReaderPage = () => {
 
     const chapters = chaptersResult?.data;
 
-    const { source, error: errorResolvingSource, loading: loadingSource } = useBookReaderSource(
+    const { source, error: errorResolvingSource, loading: loadingSource, initialChapter: pagesInitialChapter, pagesRuns } = useBookReaderSource(
         libraryId,
         book,
         chapters,
         language,
-        format
+        format,
+        requestedChapterId,
+        t
     );
+
+    // `?chapter=<chapterNumber>` (used by the book's chapter list "Read" links) deep-links
+    // into a specific chapter of an epub/markdown-as-chapters source, via the same
+    // chap{position} id scheme the built/published epub's own chapters use (see
+    // utils/epubBuilder.js) - unrelated to `pagesInitialChapter` above, which targets a run
+    // in the freshly-built pages-markdown instead and only applies in "pages" format.
+    const textInitialChapter = useMemo(() => {
+        if (!requestedChapterNumber || !chapters) return undefined;
+        const index = chapters.findIndex((c) => String(c.chapterNumber) === requestedChapterNumber);
+        return index >= 0 ? positionToChapterId(index + 1) : undefined;
+    }, [requestedChapterNumber, chapters]);
+
+    const initialChapter = pagesInitialChapter ?? textInitialChapter;
 
     const { settings, updateSettings } = useReaderSettings();
 
@@ -62,8 +86,8 @@ const EBookReaderPage = () => {
     // progressAdapter read the latest book/chapters without its own identity changing.
     const bookId = book?.id;
 
-    const bookRef = useRef({ book, chapters });
-    bookRef.current = { book, chapters };
+    const bookRef = useRef({ book, chapters, pagesRuns });
+    bookRef.current = { book, chapters, pagesRuns };
 
     const bookmarkStore = useMemo(
         () => (bookId ? createBookmarkStoreAdapter(libraryId, bookId) : null),
@@ -87,8 +111,8 @@ const EBookReaderPage = () => {
     );
 
     const handleClose = useCallback(() => {
-        navigate(hasGotPages ? `/libraries/${libraryId}/books/${bookId}/read` : `/libraries/${libraryId}/books/${bookId}`);
-    }, [navigate, hasGotPages, libraryId, bookId]);
+        navigate(`/libraries/${libraryId}/books/${bookId}`);
+    }, [navigate, libraryId, bookId]);
 
     const handleError = useCallback(
         (e) => showError({ title: t("book.error.loading.title"), message: e.message }),
@@ -125,11 +149,12 @@ const EBookReaderPage = () => {
     }
 
     return (
-        <div style={{ height: "100vh" }}>
+        <div style={{ height: "calc(100vh - 64px)" }}>
             <Reader
                 source={source}
                 bookInfo={bookInfo}
-                direction="auto"
+                direction={direction}
+                initialChapter={initialChapter}
                 theme={settings.theme}
                 fontFamily={settings.fontFamily}
                 fontSize={settings.fontSize}

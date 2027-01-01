@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Fragment } from 'react';
+import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -10,12 +10,16 @@ import { Badge, Box, Button, Divider, Group, Paper, Stack, Text, Tooltip } from 
 import { IconLibrary, IconLanguage, IconReaderText } from '@/components/icon';
 import If from '@/components/if';
 import shared from '@/components/literatureListItem.module.css';
+import classes from './libraryListItem.module.css';
 //-------------------------------------
 
 // Same bordered card-row shape as the book/writing/etc. list items - a cover tile, title with the
 // public/members badge, description, and a meta row (language, counts), ending in a View button.
+// The cover is widened past the shared default (see libraryListItem.module.css) since a library's
+// image is more of a banner/logo than a book-style portrait cover.
 const LibraryListItem = ({ library }) => {
     const { t } = useTranslation();
+    const [imgError, setImgError] = useState(false);
     const icon = <IconLibrary width={40} style={{ color: 'var(--mantine-color-dark-1)' }} />;
     const link = `/libraries/${library.id}`;
     const counts = [
@@ -39,8 +43,10 @@ const LibraryListItem = ({ library }) => {
     return (
         <Paper withBorder radius="md" className={shared.item}>
             <Group gap="md" wrap="nowrap" align="stretch" className={shared.row}>
-                <div className={shared.cover}>
-                    <div className={shared.coverFallback}>{icon}</div>
+                <div className={`${shared.cover} ${classes.cover}`}>
+                    <If condition={library.links?.image && !imgError} elseChildren={<div className={shared.coverFallback}>{icon}</div>}>
+                        <img src={library.links?.image} alt="" loading="lazy" onError={() => setImgError(true)} className={shared.coverImage} />
+                    </If>
                 </div>
                 <Stack gap={6} py="md" style={{ flex: 1, minWidth: 0 }}>
                     <Group gap="xs" wrap="nowrap" justify="flex-start">
@@ -89,6 +95,9 @@ LibraryListItem.propTypes = {
         bookCount: PropTypes.number,
         authorCount: PropTypes.number,
         seriesCount: PropTypes.number,
+        links: PropTypes.shape({
+            image: PropTypes.string,
+        }),
     })
 }
 

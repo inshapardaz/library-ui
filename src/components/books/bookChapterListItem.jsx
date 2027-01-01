@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 // Ui Library Imports
-import { Anchor, Button, Group, Paper, Stack, Text, rem } from '@mantine/core';
+import { Button, Group, Paper, Stack, Text, rem } from '@mantine/core';
 
 // Local Imports
 import { IconReaderImage, IconReaderText } from '@/components/icon';
+import If from '@/components/if';
 import shared from '@/components/literatureListItem.module.css';
 //-------------------------------------
 
@@ -17,8 +18,18 @@ const BookChapterListItem = ({ libraryId, book, chapter }) => {
     const { t } = useTranslation();
 
     const base = `/libraries/${libraryId}/books/${book.id}`;
-    const start = chapter.startPage ?? chapter.pageNumber;
-    const end = chapter.endPage;
+
+    // Prefer the chapter's own typed content; if it has none but scanned
+    // pages have been assigned to it, read those instead (opening on the
+    // chapter's first page), rather than linking to an empty text reader.
+    const hasChapterContent = chapter.contents?.length > 0;
+    const hasChapterPages = chapter.firstPageIndex != null;
+    const readLink = hasChapterContent
+        ? `${base}/ebook?chapter=${chapter.chapterNumber}`
+        : hasChapterPages
+            ? `${base}/ebook?format=pages&chapterId=${chapter.id}`
+            : null;
+    const readIcon = hasChapterContent ? <IconReaderText height={14} /> : <IconReaderImage height={14} />;
 
     return (
         <Paper withBorder radius="md" className={shared.item} style={{ height: ITEM_HEIGHT }}>
@@ -30,20 +41,14 @@ const BookChapterListItem = ({ libraryId, book, chapter }) => {
                 </div>
                 <Stack gap={2} justify="center" style={{ flex: 1, minWidth: 0 }}>
                     <Text fw={600} truncate="end">{chapter.title}</Text>
-                    {start != null && end != null && (
-                        <Text size="xs" c="dimmed">{t('bookPage.pages', { from: start, to: end })}</Text>
-                    )}
                 </Stack>
-                {start != null && book.pageCount > 0 && (
-                    <Anchor component={Link} to={`${base}/read?page=${start}`} size="sm" fw={600} visibleFrom="sm" me="md">
-                        <Group gap={4} wrap="nowrap"><IconReaderImage height={16} />{t('bookPage.goToPage', { page: start })}</Group>
-                    </Anchor>
-                )}
-                <Button component={Link} to={`${base}/ebook?chapter=${chapter.chapterNumber}`} variant="light" size="compact-sm" visibleFrom="xs" me="lg"
-                    style={{ alignSelf: 'center' }}
-                    leftSection={<IconReaderText height={14} />}>
-                    {t('bookPage.read')}
-                </Button>
+                <If condition={readLink}>
+                    <Button component={Link} to={readLink} variant="light" size="compact-sm" visibleFrom="xs" me="lg"
+                        style={{ alignSelf: 'center' }}
+                        leftSection={readIcon}>
+                        {t('bookPage.read')}
+                    </Button>
+                </If>
             </Group>
         </Paper>
     );
@@ -59,9 +64,8 @@ BookChapterListItem.propTypes = {
         id: PropTypes.number,
         chapterNumber: PropTypes.number,
         title: PropTypes.string,
-        startPage: PropTypes.number,
-        pageNumber: PropTypes.number,
-        endPage: PropTypes.number,
+        firstPageIndex: PropTypes.number,
+        contents: PropTypes.arrayOf(PropTypes.object),
     }),
 };
 

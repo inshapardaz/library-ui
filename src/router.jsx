@@ -69,7 +69,6 @@ const AppRoutes = () => {
                     <Route path="/libraries/:libraryId/my" element={<Pages.MyLibraryPage />} />
                     <Route path="/libraries/:libraryId/my/:section" element={<Pages.MyLibraryPage />} />
                     <Route path="/libraries/:libraryId/bookShelves/:bookShelfId" element={<Pages.BookShelvePage />} />
-                    <Route path="/libraries/:libraryId/periodicals/:periodicalId/volumes/:volumeNumber/issues/:issueNumber/articles/:articleNumber" element={<Pages.IssueArticlePage />} />
                 </Route>
 
                 <Route path="/403" element={<Pages.Error403Page />} />
@@ -78,8 +77,9 @@ const AppRoutes = () => {
             </Route>
             <Route element={<LayoutWithHeader />}>
                 <Route element={<ProtectedRoute />}>
-                    <Route path="/libraries/:libraryId/books/:bookId/read" element={<Pages.BookReaderPage />} />
                     <Route path="/libraries/:libraryId/books/:bookId/ebook" element={<Pages.EBookReaderPage />} />
+                    <Route path="/libraries/:libraryId/periodicals/:periodicalId/volumes/:volumeNumber/issues/:issueNumber/ebook" element={<Pages.IssueEBookReaderPage />} />
+                    <Route path="/libraries/:libraryId/periodicals/:periodicalId/volumes/:volumeNumber/issues/:issueNumber/articles/:articleNumber" element={<Pages.IssueArticlePage />} />
                 </Route>
                 {/* Poetry and writings are readable anonymously only when the library's
                     allowPublicAccessToWritings flag is true. */}

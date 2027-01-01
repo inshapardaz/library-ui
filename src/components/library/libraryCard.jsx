@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
@@ -7,12 +8,14 @@ import { Badge, Box, Button, Card, Group, Text } from '@mantine/core';
 
 // Local Imports
 import { IconLibrary, IconLanguage } from '@/components/icon';
+import If from '@/components/if';
 //-------------------------------------
 
 // A library as a card: icon, name and language, public or members-only, a short description,
 // the counts the API reports, and a button to open it (the design's "available libraries").
 const LibraryCard = ({ library }) => {
     const { t } = useTranslation();
+    const [imgError, setImgError] = useState(false);
     const counts = [
         ['bookCount', 'landing.books'],
         ['authorCount', 'landing.authors'],
@@ -23,8 +26,16 @@ const LibraryCard = ({ library }) => {
         <Card padding="lg" h="100%" shadow="xs">
             <Group justify="space-between" align="flex-start" wrap="nowrap" mb="sm">
                 <Group wrap="nowrap" align="flex-start" gap="md" style={{ minWidth: 0 }}>
-                    <Box w={44} h={44} style={{ display: 'grid', placeItems: 'center', flexShrink: 0, borderRadius: 'var(--mantine-radius-md)', background: 'light-dark(var(--mantine-color-accent-0), var(--mantine-color-dark-6))', color: 'var(--mantine-primary-color-filled)' }}>
-                        <IconLibrary height={24} />
+                    <Box w={44} h={44} style={{ borderRadius: 'var(--mantine-radius-md)', overflow: 'hidden' }}>
+                        <If condition={library.links?.image && !imgError}
+                            elseChildren={
+                                <Box w="100%" h="100%" style={{ display: 'grid', placeItems: 'center', background: 'light-dark(var(--mantine-color-accent-0), var(--mantine-color-dark-6))', color: 'var(--mantine-primary-color-filled)' }}>
+                                    <IconLibrary height={24} />
+                                </Box>
+                            }>
+                            <img src={library.links?.image} alt="" loading="lazy" onError={() => setImgError(true)}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        </If>
                     </Box>
                     <Box style={{ minWidth: 0 }}>
                         <Text fw={600} fz="lg" lineClamp={2}>{library.name}</Text>
@@ -65,6 +76,9 @@ LibraryCard.propTypes = {
         bookCount: PropTypes.number,
         authorCount: PropTypes.number,
         seriesCount: PropTypes.number,
+        links: PropTypes.shape({
+            image: PropTypes.string,
+        }),
     })
 }
 

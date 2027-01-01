@@ -35,22 +35,20 @@ const BookReadButton = ({ libraryId, book, resume = false, fullWidth = false }) 
 
     const hasEpub = book.contents?.some((c) => c.mimeType === BookFormat.Epub) || book.chapterCount > 0;
     const hasPdf = book.contents?.some((c) => c.mimeType === BookFormat.Pdf);
-    const hasMarkdown = book.contents?.some((c) => [BookFormat.Markdown, BookFormat.Text, BookFormat.Html].includes(c.mimeType));
     const hasPages = book.pageCount > 0;
+    const hasMarkdown = book.contents?.some((c) => [BookFormat.Markdown, BookFormat.Html].includes(c.mimeType));
+    const hasText = book.contents?.some((c) => c.mimeType === BookFormat.Text);
 
     const readOptions = [
         hasEpub && { key: 'epub', label: t('book.actions.read.asEpub'), format: BookFormat.Epub, icon: <IconReaderText /> },
         hasPdf && { key: 'pdf', label: t('book.actions.read.asPdf'), format: BookFormat.Pdf, icon: <IconReaderText /> },
+        hasPages && { key: 'pages', label: t('book.actions.read.asPages'), format: 'pages', icon: <IconReaderImage /> },
         hasMarkdown && { key: 'markdown', label: t('book.actions.read.asMarkdown'), format: BookFormat.Markdown, icon: <IconReaderText /> },
-        hasPages && { key: 'pages', label: t('book.actions.read.asPages'), format: null, icon: <IconReaderImage /> },
+        hasText && { key: 'text', label: t('book.actions.read.asText'), format: BookFormat.Text, icon: <IconReaderText /> },
     ].filter(Boolean);
 
     const goToOption = (option) => {
-        if (option.key === 'pages') {
-            navigate(`/libraries/${libraryId}/books/${book.id}/read`);
-        } else {
-            navigate(`/libraries/${libraryId}/books/${book.id}/ebook${option.format ? `?format=${option.format}` : ''}`);
-        }
+        navigate(`/libraries/${libraryId}/books/${book.id}/ebook${option.format ? `?format=${option.format}` : ''}`);
     };
 
     const readLabel = resume ? t('bookPage.resume') : t('book.actions.read.title');

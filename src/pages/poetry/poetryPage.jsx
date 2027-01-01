@@ -1,20 +1,18 @@
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useMemo } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { useSelector } from "react-redux";
 
 // Ui Library Import
-import { ActionIcon, Breadcrumbs, Button, Container, Grid, Group, rem, Skeleton } from "@mantine/core";
-import { useDisclosure, useFullscreen } from "@mantine/hooks";
+import { Container, Group, rem, Skeleton, Stack } from "@mantine/core";
+import { Reader } from "@inshapardaz/qari/components/Reader";
 
 // Local imports
+import { languages } from "@/i18n";
 import { useGetArticleQuery, useGetArticleContentsQuery } from "@/store/slices/articles.api";
-import { IconPoetries, IconPoetry, IconFullScreen, IconFullScreenExit, IconSettings } from '@/components/icon';
 import Error from '@/components/error';
-import AuthorsAvatar from '@/components/authors/authorsAvatar';
-import ReaderSetting from "@/components/reader/ebook/readerSettings";
-import MarkdownReader from "@/components/reader/ebook/markdownReader";
 import FavoriteButton from '@/components/poetry/favoriteButton';
 import ShareButton from '@/components/detail/shareButton';
+import useReaderSettings from "@/components/reader/useReaderSettings";
 //----------------------------------
 const getLanguage = (article, language) => {
     if (article && article.contents && article.contents[0]) {
@@ -28,19 +26,14 @@ const getLanguage = (article, language) => {
     return 'ur';
 }
 
-const PRIMARY_COL_HEIGHT = rem(300);
-const SECONDARY_COL_HEIGHT = `calc(${PRIMARY_COL_HEIGHT} / 2 - var(--mantine-spacing-md) / 2)`;
-
 //----------------------------------
 const PoetryPage = () => {
     const { t } = useTranslation();
     const { libraryId, poetryId } = useParams();
     const [searchParams] = useSearchParams();
     const language = searchParams.get("language") ?? 'ur';
-    const readerTheme = useSelector(state => state.ui.readerTheme);
 
-    const { ref, toggle, fullscreen } = useFullscreen();
-    const [settingsOpened, { open: openSetings, close: closeSettings }] = useDisclosure(false);
+    const { settings, updateSettings } = useReaderSettings();
 
     const {
         refetch,
@@ -64,24 +57,33 @@ const PoetryPage = () => {
         skip: isLoadingArticle || isErrorLoadingArticle || !libraryId || poetryId === null || getLanguage(article, language) == null
     });
 
+    // Poetry carries no reliable direction metadata of its own, so take direction from the
+    // content's own language instead, same approach as the book/issue readers.
+    const direction = languages[getLanguage(article, language)]?.dir ?? 'auto';
+
+    // qari's <Reader> reloads the whole book (losing the in-progress reading position and
+    // re-running its bookmarks/notes/progress load) whenever `source`/`bookInfo` change
+    // identity - memoize both so a settings change (which re-renders this page) doesn't
+    // churn them. `identifier` also gives this markdown source a stable key for qari's own
+    // (localStorage-backed, since no custom progressAdapter is wired up here) reading
+    // progress, so reopening the same poem resumes where the reader left off instead of
+    // every plain-markdown document colliding on the same unkeyed slot.
+    const source = useMemo(
+        () => (articleContent ? { type: 'markdown', content: articleContent.text } : null),
+        [articleContent]
+    );
+    const bookInfo = useMemo(
+        () => ({ title: article?.title, author: article?.authors?.map(a => a.name).join(', '), identifier: `poetry-${poetryId}` }),
+        [article?.title, article?.authors, poetryId]
+    );
+
     if (isLoadingArticle || isLoadingContent) {
         return (<Container fluid mt="sm">
-            <Grid
-                mih={50}
-            >
-                <Grid.Col span={{ base: 12, md: 4, lg: 3 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 8, lg: 9 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 4, lg: 3 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-                <Grid.Col span={{ base: 12, md: 8, lg: 9 }}>
-                    <Skeleton height={SECONDARY_COL_HEIGHT} radius="md" />
-                </Grid.Col>
-            </Grid>
+            <Stack>
+                {
+                    Array(20).fill(1).map((e, index) => <Skeleton key={index} height={rem(24)} radius="md" />)
+                }
+            </Stack>
         </Container>);
     }
 
@@ -93,43 +95,38 @@ const PoetryPage = () => {
         </Container>)
     }
 
-    const items = [
-        (<Button variant="transparent" color="gray" size="compact-sm" component={Link} to={`/libraries/${libraryId}/explore/poetry`} leftSection={<IconPoetries />} key='poetries'>
-            {t('header.poetry')}
-        </Button>),
-        (<Button variant="transparent" color="gray" size="compact-sm" onClick={open} leftSection={<IconPoetry />} key="chapter">
-            {article?.title}
-        </Button>),
-    ]
-
-    return (<Container fluid ref={ref} className={`markdownReaderTheme--${readerTheme}`}>
-        <Group justify="space-between" wrap="nowrap">
-            <Group wrap="nowrap" visibleFrom="md">
-                <Breadcrumbs>{items}</Breadcrumbs>
-                <AuthorsAvatar libraryId={libraryId} authors={article?.authors} />
-            </Group>
-            <Group wrap="nowrap" hiddenFrom="md">
-                <Breadcrumbs>{items}</Breadcrumbs>
-            </Group>
-            <span />
-            <Group wrap="nowrap">
-                <FavoriteButton poetry={article} size={24} />
-                <ShareButton title={article?.title} />
-                <ActionIcon onClick={openSetings} size={36} variant="default">
-                    <IconSettings />
-                </ActionIcon>
-                <ActionIcon onClick={toggle} size={36} variant="default">
-                    {fullscreen ? <IconFullScreenExit /> : <IconFullScreen />}
-                </ActionIcon>
-            </Group>
+    return (<Stack h="calc(100vh - 64px)" gap={0}>
+        <Group justify="end" px="md" py={4} gap="xs">
+            <FavoriteButton poetry={article} size={24} />
+            <ShareButton title={article?.title} />
         </Group>
-        <MarkdownReader
-            markdown={articleContent?.text}
-            layout={articleContent?.layout}
-            viewType='scroll'
-            showNavigation={false} />
-        <ReaderSetting opened={settingsOpened} onClose={closeSettings} language={language} showViews={false} />
-    </Container>)
+        <div style={{ flex: 1, minHeight: 0 }}>
+            {source && (
+                <Reader
+                    source={source}
+                    bookInfo={bookInfo}
+                    direction={direction}
+                    theme={settings.theme}
+                    fontFamily={settings.fontFamily}
+                    fontSize={settings.fontSize}
+                    justify={settings.justify}
+                    lineSpacing={settings.lineSpacing}
+                    letterSpacing={settings.letterSpacing}
+                    wordSpacing={settings.wordSpacing}
+                    margin={settings.margin}
+                    columns={settings.columns}
+                    scroll={settings.scroll}
+                    showPageDivider={settings.showPageDivider}
+                    invertImagesInDarkMode={settings.invertImagesInDarkMode}
+                    onSettingsChange={updateSettings}
+                    enableChapterList={false}
+                    enableBookmarks={false}
+                    enableNotes={false}
+                    enableSearch={false}
+                />
+            )}
+        </div>
+    </Stack>)
 
 }
 

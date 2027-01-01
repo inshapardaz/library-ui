@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 // Ui Library imports
 import { Badge, Box, Group, Paper, Stack, Text, ActionIcon, Tooltip } from '@mantine/core';
@@ -19,11 +20,12 @@ const FORMAT_LABELS = {
 };
 
 // The whole-issue files (as opposed to per-article content) this issue is available as, each
-// with a Read (opens inline, e.g. a PDF in the browser's own viewer) and Download action - same
+// with a Read (opens the unified qari reader on this file's format) and Download action - same
 // bordered "Filters"-card look as the other issue-page sidebar, for a consistent sidebar family.
-const IssueFiles = ({ issue }) => {
+const IssueFiles = ({ libraryId, periodicalId, issue }) => {
     const { t } = useTranslation();
     const files = issue?.contents ?? [];
+    const base = `/libraries/${libraryId}/periodicals/${periodicalId}/volumes/${issue?.volumeNumber}/issues/${issue?.issueNumber}/ebook`;
 
     return (
         <Paper withBorder radius="md" className={classes.card}>
@@ -46,7 +48,7 @@ const IssueFiles = ({ issue }) => {
                         </Box>
                         <If condition={file.links?.self}>
                             <Tooltip label={t('issue.files.read')}>
-                                <ActionIcon component="a" href={file.links?.self} target="_blank" rel="noreferrer" variant="light" size="lg">
+                                <ActionIcon component={Link} to={`${base}?format=${encodeURIComponent(file.mimeType)}`} variant="light" size="lg">
                                     <IconReaderText height={16} />
                                 </ActionIcon>
                             </Tooltip>
@@ -66,7 +68,11 @@ const IssueFiles = ({ issue }) => {
 };
 
 IssueFiles.propTypes = {
+    libraryId: PropTypes.string,
+    periodicalId: PropTypes.string,
     issue: PropTypes.shape({
+        volumeNumber: PropTypes.number,
+        issueNumber: PropTypes.number,
         contents: PropTypes.arrayOf(PropTypes.shape({
             id: PropTypes.number,
             fileName: PropTypes.string,

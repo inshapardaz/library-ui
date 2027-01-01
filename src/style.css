@@ -17,37 +17,6 @@
     }
 }
 
-:root {
-    --reader-theme-white-background: var(--paper-card);
-    --reader-theme-white-foreground: var(--ink);
-    --reader-theme-dark-background: var(--nw-reader-dark);
-    --reader-theme-dark-foreground: #e9e2ce;
-    --reader-theme-sepia-background: #f0e4c8;
-    --reader-theme-sepia-foreground: #4a3f2c;
-    --reader-theme-grey-background: #d7d7db;
-    --reader-theme-grey-foreground: #15141a;
-}
-
-.markdownReaderTheme--White {
-    background-color: var(--reader-theme-white-background);
-    color: var(--reader-theme-white-foreground);
-}
-
-.markdownReaderTheme--Dark {
-    background-color: var(--reader-theme-dark-background);
-    color: var(--reader-theme-dark-foreground);
-}
-
-.markdownReaderTheme--Sepia {
-    background-color: var(--reader-theme-sepia-background);
-    color: var(--reader-theme-sepia-foreground);
-}
-
-.markdownReaderTheme--Grey {
-    background-color: var(--reader-theme-grey-background);
-    color: var(--reader-theme-grey-foreground);
-}
-
 .pageBackground {
     background-color: var(--page-background);
 

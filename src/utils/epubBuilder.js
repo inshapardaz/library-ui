@@ -102,7 +102,11 @@ export async function buildEpubFromChapters(book, chapters) {
     manifest.push(`<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>`);
 
     const authorsXml = (book.authors ?? []).map((a) => `<dc:creator>${escapeXml(a.name)}</dc:creator>`).join("\n");
-    const uniqueId = `urn:uuid:${crypto.randomUUID()}`;
+    // Deterministic, not a fresh crypto.randomUUID() per build - qari keys bookmarks/notes/
+    // reading-progress by this identifier (book.metadata.identifier), so a random one here
+    // would silently drop them (filtered out as "a different book") every time this book's
+    // epub is rebuilt client-side, e.g. on every page load.
+    const uniqueId = `urn:nawishta:book:${book.id}`;
 
     oebps.file(
         "content.opf",
